@@ -1,0 +1,13 @@
+{
+  "name": "stumax",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:unit": "node --test tests/*.test.mjs",
+    "test:e2e": "playwright test",
+    "test": "npm run test:unit && python -m pytest -q"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.61.1"
+  }
+}

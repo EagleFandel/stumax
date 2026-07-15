@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "fixture-lesson",
+  "subject": "chemistry",
+  "title": "最小课程",
+  "questions": [
+    {
+      "id": "q1",
+      "title": "官能团",
+      "objective": "识别一个官能团",
+      "bookReference": "查看纸质题中的结构 H",
+      "concepts": [
+        {"id": "chemistry_bx2_rjb_cpt206", "name": "官能团", "confidence": "high"}
+      ],
+      "sections": [
+        {"id": "define", "kind": "definition", "title": "什么是官能团", "paragraphs": ["决定有机物特性的原子或原子团。"]},
+        {"id": "answer", "kind": "answer", "title": "答案", "answer": "羰基", "evidence": "C=O 两侧都连接碳原子。"}
+      ],
+      "selfCheck": {
+        "id": "check-1",
+        "prompt": "只看到氧原子能否判断官能团？",
+        "choices": ["能", "不能，还要看连接方式"],
+        "correctIndex": 1,
+        "explanation": "官能团取决于原子及其连接方式。"
+      }
+    }
+  ]
+}

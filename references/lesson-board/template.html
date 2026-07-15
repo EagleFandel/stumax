@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>__LESSON_TITLE__</title>
+  <style>__LESSON_STYLES__</style>
+</head>
+<body>
+  <div class="lesson-app">
+    <header class="lesson-header">
+      <a class="skip-link" href="#lesson-main">跳到解析</a>
+      <div><p class="eyebrow">零基础详细解析</p><h1>__LESSON_TITLE__</h1></div>
+      <p class="lesson-status" id="queue-status" aria-live="polite">反馈仅保存在本机</p>
+    </header>
+    <nav class="question-nav" aria-label="小问导航">__QUESTION_NAV__</nav>
+    <div class="lesson-layout">
+      <main id="lesson-main" tabindex="-1">__LESSON_CONTENT__</main>
+      <aside class="lesson-rail" aria-label="学习路线">__LESSON_RAIL__</aside>
+    </div>
+    <div id="suggested-next-task" class="suggested-task" hidden aria-live="polite"></div>
+    <div class="feedback-dock" aria-label="学习反馈">
+      <button type="button" data-feedback-action="need_example" data-global-action="need_example">需要例题</button>
+      <button type="button" data-feedback-action="understood" data-global-action="understood">理解了</button>
+      <button type="button" id="sync-feedback">同步到 Wiki</button>
+      <button type="button" id="export-feedback">导出反馈</button>
+    </div>
+    <div id="feedback-message" class="sr-status" aria-live="polite"></div>
+  </div>
+  <script id="lesson-data" type="application/json">__LESSON_DATA__</script>
+  <script type="module">__LESSON_RUNTIME__</script>
+</body>
+</html>

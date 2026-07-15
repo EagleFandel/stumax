@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "chem-organic-synthesis-2026-07-12-q1",
+  "subject": "chemistry",
+  "title": "有机合成综合题一 · 第 1 问：含氧官能团与反应类型",
+  "questions": [
+    {
+      "id": "q1",
+      "title": "含氧官能团与反应类型",
+      "objective": "识别化合物 H 中的含氧官能团，并判断 D→E 的反应类型。",
+      "bookReference": "见纸质题综合题一第 1 问：H 的结构在合成路线左下角，D→E 的箭头在路线右侧（Al₂O₃/△ 条件）。",
+      "concepts": [
+        {"id": "chemistry_bx2_rjb_cpt206", "name": "官能团", "confidence": "high"},
+        {"id": "chemistry_xzxbx3_rjb_cpt189", "name": "羰基", "confidence": "high"},
+        {"id": "chemistry_xzxbx3_rjb_cpt167", "name": "醇的消去反应", "confidence": "high"},
+        {"id": "chemistry_xzxbx3_rjb_cpt149", "name": "消去反应", "confidence": "high"}
+      ],
+      "sections": [
+        {
+          "id": "what-is-asked",
+          "kind": "reasoning",
+          "title": "这一问在问什么",
+          "paragraphs": [
+            "第 1 问有两个空：",
+            "1. H 中含有的含氧官能团是什么？",
+            "2. D→E 的反应类型是什么？选项为 A. 取代反应、B. 加成反应、C. 消去反应、D. 加聚反应。",
+            "这两个空彼此独立：前一空只看 H 的结构，后一空只看 D 和 E 的结构变化。"
+          ]
+        },
+        {
+          "id": "definition-functional-group",
+          "kind": "definition",
+          "title": "什么是官能团",
+          "paragraphs": [
+            "官能团是决定有机物化学特性的原子或原子团。",
+            "同一种官能团在不同分子中往往表现出相似的化学性质。因此，识别官能团是有机化学推断的起点。"
+          ],
+          "examples": [
+            {"formula": "—OH", "label": "羟基，典型反应：与钠反应放出氢气、可被氧化"},
+            {"formula": "C=O", "label": "羰基，典型反应：可发生加成、还原等"}
+          ]
+        },
+        {
+          "id": "identify-carbonyl",
+          "kind": "reasoning",
+          "title": "识别 H 中的含氧官能团",
+          "paragraphs": [
+            "对照纸质题中的结构 H：它是一个六元环，环上有两处含氧基团，每一处都是 C=O。",
+            "判断官能团时，不能只看“有 C=O”就下结论，还要看 C=O 两边连的是什么原子。"
+          ]
+        },
+        {
+          "id": "carbonyl-vs-ketone",
+          "kind": "comparison",
+          "title": "羰基与酮的区别",
+          "before": {"title": "羰基（C=O）", "text": "只描述“碳氧双键”这个局部结构。醛、酮、羧酸、酯中都可能含有 C=O。"},
+          "after": {"title": "酮", "text": "C=O 的两边都连接碳原子（R—CO—R′）。H 中的两个 C=O 都符合这个条件，因此称为酮羰基。"}
+        },
+        {
+          "id": "first-answer",
+          "kind": "answer",
+          "title": "第一空答案",
+          "answer": "酮羰基（或羰基）",
+          "evidence": "H 中的两处 C=O 都位于两个碳原子之间，符合酮的结构特征。"
+        },
+        {
+          "id": "d-to-e-changes",
+          "kind": "comparison",
+          "title": "比较 D 与 E 的结构变化",
+          "before": {"title": "D 的结构", "text": "含有 —OH（羟基），是一个饱和醇。结构可简写为 (CH₃)₃C—OH。"},
+          "after": {"title": "E 的结构", "text": "没有了 —OH，却出现了 C=C 双键。结构可简写为 (CH₃)₂C=CH₂。"}
+        },
+        {
+          "id": "elimination-definition",
+          "kind": "definition",
+          "title": "什么是消去反应",
+          "paragraphs": [
+            "消去反应：有机物分子中脱去一个小分子（常见为 H₂O、HX 等），同时形成不饱和键（如 C=C 双键或 C≡C 三键）的反应。",
+            "本题中 D 脱去了一分子 H₂O，生成了含 C=C 的 E，因此属于消去反应。"
+          ],
+          "equation": "(CH₃)₃C—OH  ──Al₂O₃/△──►  (CH₃)₂C=CH₂  +  H₂O"
+        },
+        {
+          "id": "eliminate-options",
+          "kind": "elimination",
+          "title": "逐项排除其他反应类型",
+          "rows": [
+            {"option": "A. 取代反应", "feature": "有机物中的某个原子或原子团被其他原子或原子团替换", "verdict": "错误。D→E 不是替换，而是脱去 H₂O 形成双键。", "correct": false},
+            {"option": "B. 加成反应", "feature": "不饱和键断裂，加入其他原子或原子团", "verdict": "错误。加成反应是“加东西”，而本题是“脱东西”。", "correct": false},
+            {"option": "C. 消去反应", "feature": "脱去小分子，形成不饱和键", "verdict": "正确。D 脱去 H₂O 生成含 C=C 的 E。", "correct": true},
+            {"option": "D. 加聚反应", "feature": "不饱和小分子相互加成形成高分子", "verdict": "错误。没有生成高分子，也没有多个小分子相互连接。", "correct": false}
+          ]
+        },
+        {
+          "id": "final-answer",
+          "kind": "answer",
+          "title": "第二空答案",
+          "answer": "C．消去反应",
+          "evidence": "D 在 Al₂O₃/△ 条件下脱去一分子水，由饱和醇生成含 C=C 的烯烃。"
+        }
+      ],
+      "selfCheck": {
+        "id": "check-q1",
+        "prompt": "判断：醇发生消去反应时，只看反应物中有 —OH 消失，就能确定是消去反应吗？",
+        "choices": [
+          "能，只要 —OH 消失就是消去反应",
+          "不能，还要看是否形成不饱和键且没有新基团替换"
+        ],
+        "correctIndex": 1,
+        "explanation": "消去反应的标志是：脱去小分子（如 H₂O）并形成不饱和键。如果 —OH 被其他原子团替换，则可能是取代反应。"
+      }
+    }
+  ]
+}
