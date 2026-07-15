@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "politics-economic-system-2026-07-15-q1",
+  "subject": "politics",
+  "title": "经济制度 · 第 1 问：公有制主体地位的体现",
+  "questions": [
+    {
+      "id": "q1",
+      "title": "公有制主体地位的体现",
+      "objective": "说明公有制主体地位在公有资产和社会总资产、国有经济控制力两方面的体现。",
+      "bookReference": "人教版高中思想政治必修二 §1.1 公有制为主体 多种所有制经济共同发展",
+      "concepts": [
+        {"id": "politics_econ_public_ownership", "name": "公有制为主体", "confidence": "high"},
+        {"id": "politics_econ_state_owned_economy", "name": "国有经济", "confidence": "high"},
+        {"id": "politics_econ_distribution_system", "name": "社会主义基本经济制度", "confidence": "medium"}
+      ],
+      "sections": [
+        {
+          "id": "what-is-asked",
+          "kind": "reasoning",
+          "title": "这一问在问什么",
+          "paragraphs": [
+            "题目要求回答：我国公有制的主体地位主要体现在哪些方面？",
+            "需要从“量”和“质”两个维度组织答案。"
+          ]
+        },
+        {
+          "id": "definition",
+          "kind": "definition",
+          "title": "公有制经济",
+          "paragraphs": [
+            "公有制经济包括国有经济、集体经济以及混合所有制经济中的国有成分和集体成分。",
+            "公有制经济是社会主义经济制度的基础。"
+          ]
+        },
+        {
+          "id": "quantity",
+          "kind": "rule",
+          "title": "体现一：公有资产在社会总资产中占优势",
+          "paragraphs": [
+            "这是从“量”的角度看的。",
+            "注意：这是就全国而言，有的地方、有的产业可以有所差别。"
+          ]
+        },
+        {
+          "id": "quality",
+          "kind": "rule",
+          "title": "体现二：国有经济控制国民经济命脉",
+          "paragraphs": [
+            "这是从“质”的角度看的。",
+            "国有经济在关系国民经济命脉的重要行业和关键领域占支配地位，对经济发展起主导作用。"
+          ]
+        },
+        {
+          "id": "comparison",
+          "kind": "comparison",
+          "title": "“量”与“质”的关系",
+          "before": {"title": "量的优势", "text": "公有资产在社会总资产中占优势，体现公有制经济的广泛基础。"},
+          "after": {"title": "质的控制", "text": "国有经济控制命脉、起主导作用，体现公有制经济的影响力和控制力。"}
+        },
+        {
+          "id": "final-answer",
+          "kind": "answer",
+          "title": "标准答法",
+          "answer": "公有制的主体地位主要体现在：①公有资产在社会总资产中占优势；②国有经济控制国民经济命脉，对经济发展起主导作用。",
+          "evidence": "二者分别从“量”和“质”两个层面说明公有制主体地位，缺一不可。"
+        }
+      ],
+      "selfCheck": {
+        "id": "check-q1",
+        "prompt": "下列哪项最能体现国有经济的主导作用？",
+        "choices": [
+          "国有经济在全国所有行业都占绝对多数",
+          "国有经济在关系国民经济命脉的重要行业占支配地位",
+          "公有制经济在数量上超过非公有制经济"
+        ],
+        "correctIndex": 1,
+        "explanation": "国有经济的主导作用体现在控制力和影响力上，即在关系国民经济命脉的重要行业和关键领域占支配地位。"
+      }
+    }
+  ]
+}

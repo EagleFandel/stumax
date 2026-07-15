@@ -8,6 +8,10 @@ import webbrowser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from src.k12_kgraph_query import ALL_SUBJECTS
+
 BRIDGE_SCRIPT = ROOT / "src" / "lesson_bridge_server.py"
 BUILD_SCRIPT = ROOT / "src" / "build_lesson_board.py"
 INGEST_SCRIPT = ROOT / "src" / "ingest_learning_feedback.py"
@@ -61,14 +65,17 @@ def cmd_build(args):
 
 
 def cmd_sync(args):
-    """Run INGEST to compile feedback batches into mastery state and plan."""
+    """Run INGEST to compile feedback batches into mastery state and plans."""
     result = run_python(INGEST_SCRIPT)
     return result.returncode
 
 
 def cmd_plan(args):
     """Regenerate the learning plan from current mastery state."""
-    result = run_python(PLANNER_SCRIPT)
+    cmd = []
+    if args.subject:
+        cmd.extend(["--subject", args.subject])
+    result = run_python(PLANNER_SCRIPT, *cmd)
     return result.returncode
 
 
@@ -101,7 +108,7 @@ def cmd_workflow(args):
     # Sync and plan
     sync_result = cmd_sync(argparse.Namespace())
     if sync_result == 0:
-        cmd_plan(argparse.Namespace())
+        cmd_plan(argparse.Namespace(subject=args.subject))
     return sync_result
 
 
@@ -118,12 +125,15 @@ def main():
     build.add_argument("--output", help="Output HTML path")
 
     subparsers.add_parser("sync", help="INGEST feedback batches and update state/plan")
-    subparsers.add_parser("plan", help="Regenerate learning plan from current state")
+
+    plan = subparsers.add_parser("plan", help="Regenerate learning plan from current state")
+    plan.add_argument("--subject", choices=sorted(ALL_SUBJECTS), default=None, help="Generate plan for one subject")
 
     workflow = subparsers.add_parser("workflow", help="Build + open browser + sync + plan")
     workflow.add_argument("source", help="Path to lesson JSON")
     workflow.add_argument("--output", help="Output HTML path")
     workflow.add_argument("--port", type=int, default=DEFAULT_PORT)
+    workflow.add_argument("--subject", choices=sorted(ALL_SUBJECTS), default=None, help="Generate plan for one subject")
 
     args = parser.parse_args()
 

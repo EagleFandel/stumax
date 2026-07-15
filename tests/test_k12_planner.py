@@ -1,4 +1,4 @@
-from src.k12_planner import build_plan, build_tasks, find_learning_plan
+from src.k12_planner import build_all_plans, build_plan, build_tasks, find_learning_plan
 
 
 def test_find_learning_plan_returns_prerequisite_chain():
@@ -23,6 +23,12 @@ def test_find_learning_plan_stops_at_verified_concepts():
     assert "chemistry_xzxbx3_rjb_cpt21" in ids
 
 
+def test_find_learning_plan_for_non_k12_subject_has_empty_steps():
+    plan = find_learning_plan("chinese_reading_main_idea")
+    assert plan["target"]["name"] == "chinese_reading_main_idea"
+    assert plan["steps"] == []
+
+
 def test_build_tasks_creates_p0_for_blocking_state():
     state = {
         "chemistry_xzxbx3_rjb_cpt189": {
@@ -37,6 +43,7 @@ def test_build_tasks_creates_p0_for_blocking_state():
     assert tasks[0]["concept_id"] == "chemistry_xzxbx3_rjb_cpt189"
     assert "羰基" in tasks[0]["concept_name"]
     assert tasks[0]["deliverable"]
+    assert tasks[0]["subject"] == "chemistry"
 
 
 def test_build_tasks_creates_p1_prerequisites():
@@ -83,6 +90,41 @@ def test_build_tasks_respects_verified_stop():
     assert "chemistry_bx2_rjb_cpt204" not in ids
 
 
+def test_build_tasks_filters_by_subject():
+    state = {
+        "chemistry_xzxbx3_rjb_cpt189": {
+            "state": "needs_foundation",
+            "evidence": [{"event_id": "e1", "action": "not_understood", "at": "2026-07-15T00:00:00Z"}],
+        },
+        "math_9a_rjb_cpt16": {
+            "state": "needs_foundation",
+            "evidence": [{"event_id": "e2", "action": "not_understood", "at": "2026-07-15T00:00:00Z"}],
+        },
+    }
+    chemistry_tasks = build_tasks(state, subject="chemistry")
+    math_tasks = build_tasks(state, subject="math")
+    assert all(t["subject"] == "chemistry" for t in chemistry_tasks)
+    assert all(t["subject"] == "math" for t in math_tasks)
+
+
+def test_build_tasks_for_non_k12_subject_has_no_p1():
+    state = {
+        "chinese_reading_main_idea": {
+            "state": "needs_foundation",
+            "evidence": [{"event_id": "e1", "action": "not_understood", "at": "2026-07-15T00:00:00Z"}],
+        },
+        "chinese_reading_key_details": {
+            "state": "learning",
+            "evidence": [{"event_id": "e2", "action": "need_example", "at": "2026-07-15T00:00:00Z"}],
+        },
+    }
+    tasks = build_tasks(state, subject="chinese")
+    priorities = [t["priority"] for t in tasks]
+    assert "P0" in priorities
+    assert "P2" in priorities
+    assert "P1" not in priorities
+
+
 def test_build_plan_structure():
     state = {
         "chemistry_xzxbx3_rjb_cpt189": {
@@ -92,9 +134,53 @@ def test_build_plan_structure():
         }
     }
     plan = build_plan(state)
-    assert plan["schema_version"] == 1
+    assert plan["schema_version"] == 2
     assert "generated_at" in plan
+    assert plan["subject"] == "all"
     assert plan["focus_concepts"] == ["chemistry_xzxbx3_rjb_cpt189"]
     assert len(plan["tasks"]) >= 1
     for task in plan["tasks"]:
         assert task["deliverable"]
+        assert task["subject"] == "chemistry"
+
+
+def test_build_plan_for_subject():
+    state = {
+        "math_9a_rjb_cpt16": {
+            "state": "needs_foundation",
+            "evidence": [{"event_id": "e1", "action": "not_understood", "at": "2026-07-15T00:00:00Z"}],
+        }
+    }
+    plan = build_plan(state, subject="math")
+    assert plan["subject"] == "math"
+    assert all(t["subject"] == "math" for t in plan["tasks"])
+
+
+def test_build_all_plans_groups_by_subject():
+    state = {
+        "chemistry_xzxbx3_rjb_cpt189": {
+            "state": "needs_foundation",
+            "evidence": [{"event_id": "e1", "action": "not_understood", "at": "2026-07-15T00:00:00Z"}],
+        },
+        "math_9a_rjb_cpt16": {
+            "state": "needs_foundation",
+            "evidence": [{"event_id": "e2", "action": "not_understood", "at": "2026-07-15T00:00:00Z"}],
+        },
+        "chinese_reading_main_idea": {
+            "state": "needs_foundation",
+            "evidence": [{"event_id": "e3", "action": "not_understood", "at": "2026-07-15T00:00:00Z"}],
+        },
+    }
+    plans = build_all_plans(state)
+    assert "chemistry" in plans
+    assert "math" in plans
+    assert "chinese" in plans
+    assert "all" in plans
+    assert all(t["subject"] == "chemistry" for t in plans["chemistry"]["tasks"])
+    assert all(t["subject"] == "math" for t in plans["math"]["tasks"])
+    assert all(t["subject"] == "chinese" for t in plans["chinese"]["tasks"])
+    assert len(plans["all"]["tasks"]) == (
+        len(plans["chemistry"]["tasks"]) +
+        len(plans["math"]["tasks"]) +
+        len(plans["chinese"]["tasks"])
+    )

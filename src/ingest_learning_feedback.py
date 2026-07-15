@@ -2,11 +2,16 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from src.k12_planner import build_all_plans, write_plan, write_subject_plan
+
 INBOX_DIR = ROOT / "data" / "inbox" / "learning-feedback"
 OUTPUT_STATE = ROOT / "data" / "learning-state.json"
 
@@ -118,6 +123,19 @@ def write_learning_state(state: dict):
     OUTPUT_STATE.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+def generate_plans(state: dict) -> dict[str, dict]:
+    """Generate per-subject plans plus aggregate plan from mastery state."""
+    return build_all_plans(state)
+
+
+def write_plans(plans: dict[str, dict]):
+    for subject, plan in plans.items():
+        if subject == "all":
+            write_plan(plan)
+        else:
+            write_subject_plan(subject, plan)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--inbox", type=Path, default=INBOX_DIR)
@@ -133,7 +151,11 @@ def main():
         return
 
     write_learning_state(state)
+    plans = generate_plans(state)
+    write_plans(plans)
+
     print(f"INGESTed {len(events)} events across {len(state)} concepts.")
+    print(f"Generated plans for {len(plans) - 1} subject(s), {len(plans['all']['tasks'])} total tasks.")
     print(f"Updated: {OUTPUT_STATE}")
 
 

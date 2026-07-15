@@ -7,7 +7,7 @@ from pathlib import Path
 
 
 ALLOWED_CONFIDENCE = {"high", "medium", "low"}
-ALLOWED_SECTION_KINDS = {"definition", "reasoning", "comparison", "elimination", "answer"}
+ALLOWED_SECTION_KINDS = {"definition", "reasoning", "rule", "example", "comparison", "elimination", "answer"}
 
 
 def require(mapping, key, path):

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "chinese-reading-comprehension-2026-07-15-q1",
+  "subject": "chinese",
+  "title": "现代文阅读 · 第 1 问：概括段落主要内容",
+  "questions": [
+    {
+      "id": "q1",
+      "title": "概括段落主要内容",
+      "objective": "运用“谁 + 做什么 + 怎么样”的方法，准确概括记叙文段落的主要内容。",
+      "bookReference": "高三现代文阅读专项训练：记叙文概括题",
+      "concepts": [
+        {"id": "chinese_reading_main_idea", "name": "概括主要内容", "confidence": "high"},
+        {"id": "chinese_reading_key_details", "name": "提取关键信息", "confidence": "high"},
+        {"id": "chinese_reading_text_structure", "name": "记叙文结构", "confidence": "medium"}
+      ],
+      "sections": [
+        {
+          "id": "what-is-asked",
+          "kind": "reasoning",
+          "title": "这一问在问什么",
+          "paragraphs": [
+            "题目要求用简洁的语言概括指定段落的主要内容。",
+            "这类题通常出现在记叙文阅读中，答案要包含人物、事件、结果等要素。"
+          ]
+        },
+        {
+          "id": "method",
+          "kind": "rule",
+          "title": "概括方法：谁 + 做什么 + 怎么样",
+          "paragraphs": [
+            "谁：找出段落的主要人物或对象。",
+            "做什么：概括主要行为或事件。",
+            "怎么样：补充结果、状态或作者态度。"
+          ]
+        },
+        {
+          "id": "avoid-mistakes",
+          "kind": "rule",
+          "title": "常见错误",
+          "paragraphs": [
+            "过于笼统：只写“写了某件事”，缺少具体内容。",
+            "过于详细：把细节都抄下来，没有提炼。",
+            "遗漏要素：缺少人物、结果或情感倾向。"
+          ]
+        },
+        {
+          "id": "example",
+          "kind": "example",
+          "title": "示例",
+          "paragraphs": [
+            "原文：母亲在灯下为我缝补校服，针线细密，眼里满是慈爱。",
+            "概括：母亲在灯下细心地为“我”缝补校服，表现出对“我”的关爱。"
+          ]
+        },
+        {
+          "id": "final-answer",
+          "kind": "answer",
+          "title": "答题格式",
+          "answer": "（主要人物）+（核心行为）+（结果/状态/情感）。",
+          "evidence": "概括题需要在保留核心信息的同时删去次要细节。"
+        }
+      ],
+      "selfCheck": {
+        "id": "check-q1",
+        "prompt": "概括段落内容时，以下哪一项最不重要？",
+        "choices": [
+          "段落中的主要人物",
+          "段落中人物的对话细节",
+          "段落表达的结果或情感"
+        ],
+        "correctIndex": 1,
+        "explanation": "概括应保留人物、事件、结果等核心要素，具体的对话细节通常可以省略。"
+      }
+    }
+  ]
+}

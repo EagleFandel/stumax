@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "biology-cell-structure-2026-07-15-q1",
+  "subject": "biology",
+  "title": "细胞结构 · 第 1 问：植物细胞与动物细胞的区别",
+  "questions": [
+    {
+      "id": "q1",
+      "title": "动植物细胞结构比较",
+      "objective": "说出植物细胞和动物细胞共有的结构，以及植物细胞特有的结构。",
+      "bookReference": "人教版七年级上册 §2.1 细胞是生命活动的基本单位",
+      "concepts": [
+        {"id": "biology_7a_rjb_cpt11", "name": "细胞", "confidence": "high"},
+        {"id": "biology_7a_rjb_cpt46", "name": "植物细胞的基本结构", "confidence": "high"},
+        {"id": "biology_7a_rjb_cpt47", "name": "动物细胞的基本结构", "confidence": "high"}
+      ],
+      "sections": [
+        {
+          "id": "what-is-asked",
+          "kind": "reasoning",
+          "title": "这一问在问什么",
+          "paragraphs": [
+            "题目给出植物细胞和动物细胞的模式图，要求：",
+            "1. 标出细胞各结构的名称；",
+            "2. 判断哪些是植物细胞特有的结构。"
+          ]
+        },
+        {
+          "id": "definition-cell",
+          "kind": "definition",
+          "title": "细胞是生命活动的基本单位",
+          "paragraphs": [
+            "除病毒外，生物体都是由细胞构成的。细胞是生物体结构和功能的基本单位。"
+          ]
+        },
+        {
+          "id": "common-structures",
+          "kind": "rule",
+          "title": "动植物细胞共有的结构",
+          "paragraphs": [
+            "细胞膜：控制物质进出。",
+            "细胞质：进行许多生命活动。",
+            "细胞核：含有遗传物质，控制细胞生命活动。",
+            "线粒体：呼吸作用的主要场所。"
+          ]
+        },
+        {
+          "id": "plant-only",
+          "kind": "rule",
+          "title": "植物细胞特有的结构",
+          "paragraphs": [
+            "细胞壁：位于细胞膜外，起保护和支持作用。",
+            "叶绿体：光合作用场所。",
+            "液泡：成熟植物细胞中有大液泡，储存营养物质。"
+          ]
+        },
+        {
+          "id": "comparison",
+          "kind": "comparison",
+          "title": "动植物细胞对比",
+          "before": {"title": "动物细胞", "text": "有细胞膜、细胞质、细胞核、线粒体；无细胞壁、叶绿体、大液泡。"},
+          "after": {"title": "植物细胞", "text": "有细胞膜、细胞质、细胞核、线粒体，还有细胞壁、叶绿体、大液泡。"}
+        },
+        {
+          "id": "final-answer",
+          "kind": "answer",
+          "title": "答题要点",
+          "answer": "动植物细胞共有细胞膜、细胞质、细胞核、线粒体；植物细胞特有细胞壁、叶绿体、液泡。",
+          "evidence": "细胞壁、叶绿体、液泡是植物细胞区别于动物细胞的三个主要结构。"
+        }
+      ],
+      "selfCheck": {
+        "id": "check-q1",
+        "prompt": "观察细胞模式图时，判断它是植物细胞还是动物细胞，最可靠的依据是什么？",
+        "choices": [
+          "是否有细胞核",
+          "是否有细胞壁",
+          "是否有线粒体"
+        ],
+        "correctIndex": 1,
+        "explanation": "动植物细胞都有细胞核和线粒体，但动物细胞没有细胞壁，植物细胞有细胞壁，这是最可靠的区别依据。"
+      }
+    }
+  ]
+}

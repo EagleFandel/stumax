@@ -5,15 +5,36 @@ from collections import defaultdict, deque
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-K12_CHEMISTRY = ROOT / "data" / "k12kgraph" / "K12-KGraph_subject_specific_KG_chemistry.json"
+K12_DATA_DIR = ROOT / "data" / "k12kgraph"
+
+# Subjects that have K12-KGraph JSON data.
+K12_SUBJECTS = {"math", "physics", "chemistry", "biology"}
+
+# Subjects supported by the planner but without a K12-KGraph.
+NON_K12_SUBJECTS = {"chinese", "english", "politics"}
+
+ALL_SUBJECTS = K12_SUBJECTS | NON_K12_SUBJECTS
 
 
-class K12ChemistryGraph:
-    def __init__(self, path: Path = K12_CHEMISTRY):
-        self.path = path
-        self._nodes = {}
-        self._edges_by_target = defaultdict(list)
-        self._edges_by_source = defaultdict(list)
+def _subject_from_id(concept_id: str) -> str | None:
+    """Infer subject from a concept id prefix like 'chemistry_*' or 'math_*'."""
+    if not concept_id or "_" not in concept_id:
+        return None
+    prefix = concept_id.split("_", 1)[0]
+    return prefix if prefix in ALL_SUBJECTS else None
+
+
+class K12SubjectGraph:
+    """K12-KGraph loader and query for one subject."""
+
+    def __init__(self, subject: str, path: Path | None = None):
+        if subject not in K12_SUBJECTS:
+            raise ValueError(f"Unsupported K12 subject: {subject}")
+        self.subject = subject
+        self.path = path or K12_DATA_DIR / f"K12-KGraph_subject_specific_KG_{subject}.json"
+        self._nodes: dict[str, dict] = {}
+        self._edges_by_target: dict[str, list[dict]] = defaultdict(list)
+        self._edges_by_source: dict[str, list[dict]] = defaultdict(list)
         self._loaded = False
 
     def _load(self):
@@ -77,7 +98,7 @@ class K12ChemistryGraph:
         return results
 
     def get_related(self, concept_id: str) -> list:
-        """Return related concepts via appears_in / relates_to / is_part_of edges."""
+        """Return related concepts via non-prerequisite edges."""
         self._load()
         results = []
         for edge in self._edges_by_source.get(concept_id, []) + self._edges_by_target.get(concept_id, []):
@@ -95,24 +116,56 @@ class K12ChemistryGraph:
         return results
 
 
-# Module-level singleton for convenience
-_graph = None
+# Per-subject singleton cache.
+_graphs: dict[str, K12SubjectGraph] = {}
 
 
-def _get_graph() -> K12ChemistryGraph:
-    global _graph
-    if _graph is None:
-        _graph = K12ChemistryGraph()
-    return _graph
+def get_graph(subject: str) -> K12SubjectGraph:
+    if subject not in _graphs:
+        _graphs[subject] = K12SubjectGraph(subject)
+    return _graphs[subject]
 
 
-def get_node(concept_id: str) -> dict | None:
-    return _get_graph().get_node(concept_id)
+def resolve_subject(concept_id: str, subject: str | None = None) -> str | None:
+    """Return explicit subject or infer it from the concept id prefix."""
+    if subject:
+        return subject
+    return _subject_from_id(concept_id)
 
 
-def get_prerequisites(concept_id: str, max_depth: int = 3, stop_ids: set | None = None) -> list:
-    return _get_graph().get_prerequisites(concept_id, max_depth=max_depth, stop_ids=stop_ids)
+def has_k12_graph(concept_id: str, subject: str | None = None) -> bool:
+    return resolve_subject(concept_id, subject) in K12_SUBJECTS
 
 
-def get_related(concept_id: str) -> list:
-    return _get_graph().get_related(concept_id)
+def get_node(concept_id: str, subject: str | None = None) -> dict | None:
+    subj = resolve_subject(concept_id, subject)
+    if subj not in K12_SUBJECTS:
+        return None
+    return get_graph(subj).get_node(concept_id)
+
+
+def get_prerequisites(concept_id: str, subject: str | None = None, max_depth: int = 3, stop_ids: set | None = None) -> list:
+    subj = resolve_subject(concept_id, subject)
+    if subj not in K12_SUBJECTS:
+        return []
+    return get_graph(subj).get_prerequisites(concept_id, max_depth=max_depth, stop_ids=stop_ids)
+
+
+def get_related(concept_id: str, subject: str | None = None) -> list:
+    subj = resolve_subject(concept_id, subject)
+    if subj not in K12_SUBJECTS:
+        return []
+    return get_graph(subj).get_related(concept_id)
+
+
+# Backwards-compatible chemistry-only aliases.
+K12_CHEMISTRY = K12_DATA_DIR / "K12-KGraph_subject_specific_KG_chemistry.json"
+
+
+class K12ChemistryGraph(K12SubjectGraph):
+    def __init__(self, path: Path = K12_CHEMISTRY):
+        super().__init__("chemistry", path)
+
+
+def _get_graph() -> K12SubjectGraph:
+    return get_graph("chemistry")

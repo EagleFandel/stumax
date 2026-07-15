@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "physics-force-analysis-2026-07-15-q1",
+  "subject": "physics",
+  "title": "受力分析 · 第 1 问：斜面上静止物体的受力",
+  "questions": [
+    {
+      "id": "q1",
+      "title": "斜面上静止物体的受力分析",
+      "objective": "正确画出斜面上静止物体所受的重力、支持力和静摩擦力，并说明方向。",
+      "bookReference": "人教版八年级下册 §8.3 摩擦力",
+      "concepts": [
+        {"id": "physics_8b_rjb_skl3", "name": "受力分析", "confidence": "high"},
+        {"id": "physics_8b_rjb_cpt23", "name": "牛顿第一定律", "confidence": "medium"},
+        {"id": "physics_8b_rjb_cpt1", "name": "力", "confidence": "high"}
+      ],
+      "sections": [
+        {
+          "id": "what-is-asked",
+          "kind": "reasoning",
+          "title": "这一问在问什么",
+          "paragraphs": [
+            "一个物体静止在粗糙斜面上，要求：",
+            "1. 分析物体受到几个力；",
+            "2. 说明每个力的施力物体和方向。"
+          ]
+        },
+        {
+          "id": "definition-force",
+          "kind": "definition",
+          "title": "力的基本概念",
+          "paragraphs": [
+            "力是物体对物体的作用。分析受力时，只考虑研究对象受到的力，不考虑它施加给其他物体的力。"
+          ]
+        },
+        {
+          "id": "gravity",
+          "kind": "rule",
+          "title": "重力 G",
+          "paragraphs": [
+            "施力物体：地球。",
+            "方向：竖直向下。",
+            "作用点：物体重心。"
+          ]
+        },
+        {
+          "id": "normal-force",
+          "kind": "rule",
+          "title": "支持力 N",
+          "paragraphs": [
+            "施力物体：斜面。",
+            "方向：垂直于接触面向上。",
+            "注意：支持力方向垂直于斜面，不是竖直向上。"
+          ]
+        },
+        {
+          "id": "friction",
+          "kind": "rule",
+          "title": "静摩擦力 f",
+          "paragraphs": [
+            "施力物体：斜面。",
+            "方向：沿斜面向上。",
+            "原因：物体有沿斜面下滑的趋势，静摩擦力阻碍相对运动趋势。"
+          ]
+        },
+        {
+          "id": "equilibrium",
+          "kind": "reasoning",
+          "title": "为什么物体能保持静止",
+          "paragraphs": [
+            "物体静止，说明合力为零。",
+            "将重力沿斜面和垂直斜面分解：沿斜面向下的分力与静摩擦力平衡；垂直斜面的分力与支持力平衡。"
+          ]
+        },
+        {
+          "id": "final-answer",
+          "kind": "answer",
+          "title": "受力分析结果",
+          "answer": "物体受 3 个力：重力（竖直向下）、支持力（垂直斜面向上）、静摩擦力（沿斜面向上）。",
+          "evidence": "静止物体合力为零；有下滑趋势，所以存在沿斜面向上的静摩擦力。"
+        }
+      ],
+      "selfCheck": {
+        "id": "check-q1",
+        "prompt": "若斜面光滑（无摩擦），静止在斜面上的物体会怎样？",
+        "choices": [
+          "仍然保持静止",
+          "沿斜面加速下滑",
+          "沿斜面匀速下滑"
+        ],
+        "correctIndex": 1,
+        "explanation": "光滑斜面没有静摩擦力，重力沿斜面向下的分力会使物体产生加速度，沿斜面加速下滑。"
+      }
+    }
+  ]
+}

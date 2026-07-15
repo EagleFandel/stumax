@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "english-reading-comprehension-2026-07-15-q1",
+  "subject": "english",
+  "title": "英语阅读理解 · 第 1 问：推断作者态度",
+  "questions": [
+    {
+      "id": "q1",
+      "title": "推断作者态度",
+      "objective": "通过识别观点词、转折词和情感色彩词，推断作者对某一话题的态度。",
+      "bookReference": "高三英语阅读理解专项：观点态度题",
+      "concepts": [
+        {"id": "english_reading_inference", "name": "推理判断", "confidence": "high"},
+        {"id": "english_reading_attitude_words", "name": "观点态度词", "confidence": "high"},
+        {"id": "english_reading_transition_words", "name": "转折连词", "confidence": "medium"}
+      ],
+      "sections": [
+        {
+          "id": "what-is-asked",
+          "kind": "reasoning",
+          "title": "这一问在问什么",
+          "paragraphs": [
+            "题目常见问法：What is the author's attitude toward ...?",
+            "需要从字里行间判断作者是支持、反对、怀疑、客观还是担忧。"
+          ]
+        },
+        {
+          "id": "signal-words",
+          "kind": "rule",
+          "title": "三类信号词",
+          "paragraphs": [
+            "情感形容词：wonderful, disappointing, alarming, remarkable 等。",
+            "转折连词：but, however, yet, unfortunately 等，常提示真实态度。",
+            "程度副词：merely, barely, extremely, undoubtedly 等，加强或削弱语气。"
+          ]
+        },
+        {
+          "id": "avoid-extreme",
+          "kind": "rule",
+          "title": "避免过度推断",
+          "paragraphs": [
+            "作者态度题通常不会选带有强烈贬义或极端情绪的选项，除非原文有明确证据。",
+            "客观中立（objective/neutral）是常见正确选项，尤其在说明文中。"
+          ]
+        },
+        {
+          "id": "example",
+          "kind": "example",
+          "title": "示例",
+          "paragraphs": [
+            "原文：The new policy may sound appealing. However, its long-term effects remain doubtful.",
+            "分析：However 转折后出现 doubtful，说明作者对新政策持怀疑态度。"
+          ]
+        },
+        {
+          "id": "final-answer",
+          "kind": "answer",
+          "title": "解题步骤",
+          "answer": "1. 定位作者评价该话题的句子；2. 标记情感/转折词；3. 排除无依据和极端选项；4. 选择最贴合原文的态度词。",
+          "evidence": "态度题答案必须来自原文表述，不能凭主观臆断。"
+        }
+      ],
+      "selfCheck": {
+        "id": "check-q1",
+        "prompt": "原文：The plan is ambitious; nevertheless, few experts believe it will succeed. 作者态度是？",
+        "choices": [
+          "Strongly supportive",
+          "Skeptical",
+          "Completely indifferent"
+        ],
+        "correctIndex": 1,
+        "explanation": "nevertheless 表示转折，few experts believe it will succeed 表达怀疑，因此作者态度是 skeptical。"
+      }
+    }
+  ]
+}
