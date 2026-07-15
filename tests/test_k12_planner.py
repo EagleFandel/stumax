@@ -136,7 +136,7 @@ def test_build_plan_structure():
         }
     }
     plan = build_plan(state)
-    assert plan["schema_version"] == 2
+    assert plan["schema_version"] == 3
     assert "generated_at" in plan
     assert plan["subject"] == "all"
     assert plan["focus_concepts"] == ["chemistry_xzxbx3_rjb_cpt189"]

@@ -36,6 +36,13 @@ def load_state(path: Path = STATE_PATH) -> dict:
     return data.get("concepts", {})
 
 
+def load_error_queue(path: Path = STATE_PATH) -> dict:
+    if not path.exists():
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return data.get("error_queue", {})
+
+
 def _filter_by_subject(state: dict, subject: str | None) -> list:
     if subject is None:
         return list(state.items())
@@ -104,9 +111,10 @@ def _latest_action(evidence: list) -> str | None:
     return evidence[-1].get("action")
 
 
-def build_tasks(state: dict, subject: str | None = None, max_tasks: int = 5, max_focus: int = 3) -> list:
+def build_tasks(state: dict, subject: str | None = None, error_queue: dict | None = None, max_tasks: int = 5, max_focus: int = 3, max_reviews: int = 2) -> list:
     """Generate prioritized tasks for one subject (or all subjects if subject is None)."""
     concepts = _filter_by_subject(state, subject)
+    error_queue = error_queue or {}
     tasks = []
     focus_ids = []
     used_ids = set()
@@ -201,40 +209,77 @@ def build_tasks(state: dict, subject: str | None = None, max_tasks: int = 5, max
             task["method_tip"] = method["description"]
         tasks.append(task)
 
+    # R0: review tasks from error queue (spaced repetition).
+    now = datetime.now(timezone.utc).isoformat()
+    due_reviews = [
+        (cid, info) for cid, info in error_queue.items()
+        if info.get("next_review_at", "") <= now and (subject is None or _subject_from_id(cid) == subject) and cid not in used_ids
+    ]
+    due_reviews.sort(key=lambda x: x[1].get("next_review_at", ""))
+    remaining = max_tasks - len(tasks)
+    for cid, info in due_reviews[:min(remaining, max_reviews)]:
+        subj = subject or _subject_from_id(cid)
+        name, definition = _concept_name_and_definition(cid, subj)
+        task = {
+            "id": f"t{len(tasks) + 1}",
+            "priority": "R0",
+            "subject": subj,
+            "concept_id": cid,
+            "concept_name": name,
+            "action": "错题重做",
+            "evidence": f"错题本第 {info.get('level', 1)} 级，下次复习 {info.get('next_review_at', '')}",
+            "deliverable": f"能独立、限时重做『{name}』相关错题，并说出错因。",
+        }
+        method = suggest_method(subj, "P2", action="need_error_review") or suggest_method(subj, "P0", action="self_check_failed")
+        if method:
+            task["method"] = method["id"]
+            task["method_tip"] = method["description"]
+        tasks.append(task)
+
     return tasks
 
 
-def build_plan(state: dict | None = None, subject: str | None = None) -> dict:
+def build_plan(state: dict | None = None, subject: str | None = None, error_queue: dict | None = None) -> dict:
     """Build a plan for a single subject or for all subjects."""
     state = state if state is not None else load_state()
-    tasks = build_tasks(state, subject=subject)
+    error_queue = error_queue if error_queue is not None else load_error_queue()
+    tasks = build_tasks(state, subject=subject, error_queue=error_queue)
     focus_concepts = [t["concept_id"] for t in tasks if t["priority"] == "P0"]
+    review_concepts = [t["concept_id"] for t in tasks if t["priority"] == "R0"]
     now = datetime.now(timezone.utc).isoformat()
     return {
-        "schema_version": 2,
+        "schema_version": 3,
         "generated_at": now,
         "subject": subject or "all",
         "focus_concepts": focus_concepts,
+        "review_concepts": review_concepts,
         "tasks": tasks,
     }
 
 
-def build_all_plans(state: dict | None = None) -> dict[str, dict]:
+def build_all_plans(state: dict | None = None, error_queue: dict | None = None) -> dict[str, dict]:
     """Build a plan per subject that has concepts in state, plus an aggregate plan."""
     state = state if state is not None else load_state()
+    error_queue = error_queue if error_queue is not None else load_error_queue()
     subjects = {_subject_from_id(cid) for cid in state if _subject_from_id(cid)}
+    # Also include subjects present only in the error queue.
+    for cid in error_queue:
+        subj = _subject_from_id(cid)
+        if subj:
+            subjects.add(subj)
     plans = {}
     for subject in sorted(subjects):
-        plans[subject] = build_plan(state, subject=subject)
+        plans[subject] = build_plan(state, subject=subject, error_queue=error_queue)
 
     all_tasks = []
     for subject, plan in sorted(plans.items()):
         all_tasks.extend(plan["tasks"])
     all_tasks.sort(key=lambda t: (t["priority"], t["id"]))
 
-    aggregate = build_plan(state, subject=None)
+    aggregate = build_plan(state, subject=None, error_queue=error_queue)
     aggregate["tasks"] = all_tasks
     aggregate["focus_concepts"] = [t["concept_id"] for t in all_tasks if t["priority"] == "P0"]
+    aggregate["review_concepts"] = [t["concept_id"] for t in all_tasks if t["priority"] == "R0"]
     plans["all"] = aggregate
     return plans
 
@@ -258,9 +303,10 @@ def main():
     args = parser.parse_args()
 
     state = load_state(args.state)
+    error_queue = load_error_queue(args.state)
 
     if args.subject:
-        plan = build_plan(state, subject=args.subject)
+        plan = build_plan(state, subject=args.subject, error_queue=error_queue)
         if args.dry_run:
             print(json.dumps(plan, ensure_ascii=False, indent=2))
             return
@@ -268,7 +314,7 @@ def main():
         print(f"Generated {len(plan['tasks'])} tasks for {args.subject}.")
         return
 
-    plans = build_all_plans(state)
+    plans = build_all_plans(state, error_queue=error_queue)
     if args.dry_run:
         print(json.dumps(plans["all"], ensure_ascii=False, indent=2))
         return

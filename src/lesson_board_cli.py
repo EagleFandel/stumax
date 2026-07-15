@@ -16,6 +16,8 @@ BRIDGE_SCRIPT = ROOT / "src" / "lesson_bridge_server.py"
 BUILD_SCRIPT = ROOT / "src" / "build_lesson_board.py"
 INGEST_SCRIPT = ROOT / "src" / "ingest_learning_feedback.py"
 PLANNER_SCRIPT = ROOT / "src" / "k12_planner.py"
+SCHEDULER_SCRIPT = ROOT / "src" / "daily_scheduler.py"
+ERROR_NOTEBOOK_SCRIPT = ROOT / "src" / "error_notebook.py"
 DEFAULT_PORT = 8124
 
 
@@ -79,6 +81,26 @@ def cmd_plan(args):
     return result.returncode
 
 
+def cmd_schedule(args):
+    """Generate a time-blocked daily schedule from the current plan."""
+    cmd = ["--start", args.start, "--end", args.end]
+    if args.dry_run:
+        cmd.append("--dry-run")
+    result = run_python(SCHEDULER_SCRIPT, *cmd)
+    return result.returncode
+
+
+def cmd_errors(args):
+    """Manage the error notebook / forgetting-curve review queue."""
+    cmd = [args.subcommand]
+    if args.subcommand == "due" and args.date:
+        cmd.extend(["--date", args.date])
+    if args.subcommand in ("pass", "fail", "reset") and args.concept_id:
+        cmd.append(args.concept_id)
+    result = run_python(ERROR_NOTEBOOK_SCRIPT, *cmd)
+    return result.returncode
+
+
 def cmd_workflow(args):
     """Build lesson, start bridge, open browser, then sync and plan."""
     source = Path(args.source).resolve()
@@ -135,6 +157,16 @@ def main():
     workflow.add_argument("--port", type=int, default=DEFAULT_PORT)
     workflow.add_argument("--subject", choices=sorted(ALL_SUBJECTS), default=None, help="Generate plan for one subject")
 
+    schedule = subparsers.add_parser("schedule", help="Generate a time-blocked daily schedule")
+    schedule.add_argument("--start", default="19:00", help="Start time HH:MM")
+    schedule.add_argument("--end", default="22:00", help="End time HH:MM")
+    schedule.add_argument("--dry-run", action="store_true", help="Print to stdout instead of writing")
+
+    errors = subparsers.add_parser("errors", help="Manage error notebook / review queue")
+    errors.add_argument("subcommand", choices=["list", "due", "pass", "fail", "reset"], help="Error notebook action")
+    errors.add_argument("--date", default=None, help="ISO date for due command")
+    errors.add_argument("concept_id", nargs="?", default=None, help="Concept ID for pass/fail/reset")
+
     args = parser.parse_args()
 
     commands = {
@@ -142,6 +174,8 @@ def main():
         "build": cmd_build,
         "sync": cmd_sync,
         "plan": cmd_plan,
+        "schedule": cmd_schedule,
+        "errors": cmd_errors,
         "workflow": cmd_workflow,
     }
     code = commands[args.command](args) or 0
