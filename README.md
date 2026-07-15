@@ -97,6 +97,21 @@ python src/lesson_board_cli.py sync
 python src/lesson_board_cli.py plan
 ```
 
+## 每日时间块与错题本
+
+```bash
+# 根据当前 learning-plan.json 生成今日时间块表（默认 19:00–22:00）
+python src/lesson_board_cli.py schedule
+python src/lesson_board_cli.py schedule --start 19:00 --end 22:30 --dry-run
+
+# 错题本管理（遗忘曲线：1/2/4/7/15/30 天）
+python src/lesson_board_cli.py errors list          # 全部错题队列
+python src/lesson_board_cli.py errors due           # 今日到期
+python src/lesson_board_cli.py errors due --date 2026-07-20
+python src/lesson_board_cli.py errors pass <concept_id>
+python src/lesson_board_cli.py errors fail <concept_id>
+```
+
 ## 测试
 
 ```bash
