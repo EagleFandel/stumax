@@ -186,7 +186,7 @@ test.describe('bridge sync', () => {
     // Initially no suggested task because plan file does not exist.
     await expect(page.locator('#suggested-next-task')).toBeHidden();
 
-    await page.locator('button.step-feedback[data-step-id="identify-carbonyl"]').click();
+    await page.locator('button.step-feedback[data-step-id="identify-carbonyl"][data-feedback-action="not_understood"]').click();
     await page.locator('#sync-feedback').click();
     await expect(page.locator('#feedback-message')).toContainText('已同步');
 
