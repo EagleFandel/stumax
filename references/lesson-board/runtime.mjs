@@ -6,6 +6,9 @@ const ALLOWED_ACTIONS = new Set([
   'understood',
   'self_check_passed',
   'self_check_failed',
+  'need_method_hint',
+  'need_timed_practice',
+  'need_error_review',
 ]);
 
 export function createFeedbackEvent({
@@ -109,7 +112,10 @@ function renderSuggestedTask(documentRef, task) {
     return;
   }
   container.hidden = false;
-  container.innerHTML = `<span class="suggested-label">建议下一步</span><span class="suggested-body">${task.priority} · ${task.concept_name}：${task.action} — ${task.deliverable}</span>`;
+  const methodLine = task.method && task.method_tip
+    ? `（建议方法：${task.method_tip}）`
+    : '';
+  container.innerHTML = `<span class="suggested-label">建议下一步</span><span class="suggested-body">${task.priority} · ${task.concept_name}：${task.action} — ${task.deliverable} ${methodLine}</span>`;
 }
 
 export function buildFeedbackPrompt(event, lesson) {
@@ -119,6 +125,12 @@ export function buildFeedbackPrompt(event, lesson) {
       ? '需要一个更简单的例题'
       : event.action === 'understood'
       ? '理解了，但希望再确认一下'
+      : event.action === 'need_method_hint'
+      ? '需要方法提示：这一步该用什么方法思考'
+      : event.action === 'need_timed_practice'
+      ? '需要限时训练：想练速度和节奏'
+      : event.action === 'need_error_review'
+      ? '需要错题重做：这道题要进入错题本'
       : '这一步没看懂';
   return `${lesson.title}，${question?.title ?? event.question_id}，步骤 ${event.step_id}：${actionText}。请从更基础的定义重新解释。`;
 }

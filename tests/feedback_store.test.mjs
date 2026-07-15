@@ -60,3 +60,23 @@ test('buildFeedbackPrompt includes lesson title and step', () => {
   assert.ok(prompt.includes('define'));
   assert.ok(prompt.includes('这一步没看懂'));
 });
+
+test('new method-related actions are allowed', () => {
+  for (const action of ['need_method_hint', 'need_timed_practice', 'need_error_review']) {
+    const event = createFeedbackEvent({
+      lessonId: 'l1', questionId: 'q1', stepId: 'define', action,
+      conceptIds: [], now: () => 't', id: () => `e-${action}`,
+    });
+    assert.equal(event.action, action);
+  }
+});
+
+test('buildFeedbackPrompt reflects need_method_hint action', () => {
+  const event = createFeedbackEvent({
+    lessonId: 'l1', questionId: 'q1', stepId: 'define', action: 'need_method_hint',
+    conceptIds: [], now: () => 't', id: () => 'e1',
+  });
+  const lesson = { title: '二次函数', questions: [{ id: 'q1', title: '开口方向' }] };
+  const prompt = buildFeedbackPrompt(event, lesson);
+  assert.ok(prompt.includes('方法提示'));
+});

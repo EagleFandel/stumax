@@ -27,6 +27,7 @@
         {
           "id": "method",
           "kind": "rule",
+          "method": "chinese_high_dim",
           "title": "概括方法：谁 + 做什么 + 怎么样",
           "paragraphs": [
             "谁：找出段落的主要人物或对象。",
@@ -47,6 +48,7 @@
         {
           "id": "example",
           "kind": "example",
+          "method": "chinese_text_function",
           "title": "示例",
           "paragraphs": [
             "原文：母亲在灯下为我缝补校服，针线细密，眼里满是慈爱。",

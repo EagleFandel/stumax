@@ -44,6 +44,8 @@ def test_build_tasks_creates_p0_for_blocking_state():
     assert "羰基" in tasks[0]["concept_name"]
     assert tasks[0]["deliverable"]
     assert tasks[0]["subject"] == "chemistry"
+    assert "method" in tasks[0]
+    assert "method_tip" in tasks[0]
 
 
 def test_build_tasks_creates_p1_prerequisites():

@@ -18,6 +18,7 @@
         {
           "id": "what-is-asked",
           "kind": "reasoning",
+          "method": "math_five_step",
           "title": "这一问在问什么",
           "paragraphs": [
             "题目给出一个二次函数的部分信息（可能是解析式、表格或图像），要求判断：",
@@ -37,6 +38,7 @@
         {
           "id": "opening-direction",
           "kind": "rule",
+          "method": "math_translation",
           "title": "开口方向由 a 决定",
           "paragraphs": [
             "当 a > 0 时，抛物线开口向上；当 a < 0 时，抛物线开口向下。",
@@ -55,6 +57,7 @@
         {
           "id": "example",
           "kind": "example",
+          "method": "math_problem_driven_inverse",
           "title": "例题演示",
           "paragraphs": [
             "已知 y = -2x² + 4x + 1。",

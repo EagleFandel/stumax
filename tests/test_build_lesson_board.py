@@ -76,3 +76,20 @@ def test_real_lesson_covers_zero_base_contract():
     assert "chemistry_xzxbx3_rjb_cpt167" in concept_ids
     assert "chemistry_xzxbx3_rjb_cpt189" in concept_ids
     assert "原题-p1.png" not in json.dumps(data, ensure_ascii=False)
+
+
+def test_method_field_is_validated_and_rendered(tmp_path):
+    data = json.loads(FIXTURE.read_text(encoding="utf-8"))
+    data["questions"][0]["sections"][0]["method"] = "math_five_step"
+    output = tmp_path / "lesson.html"
+    build_lesson(FIXTURE, output, data_override=data)
+    page = output.read_text(encoding="utf-8")
+    assert "方法：五步做题思路" in page
+    assert "data-method-id=\"math_five_step\"" in page
+
+
+def test_invalid_method_field_is_rejected():
+    data = json.loads(FIXTURE.read_text(encoding="utf-8"))
+    data["questions"][0]["sections"][0]["method"] = "nonexistent_method"
+    with pytest.raises(ValueError, match="method is invalid"):
+        validate_lesson(data)

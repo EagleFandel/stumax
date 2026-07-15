@@ -3,7 +3,13 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import sys
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from src.study_methods import get_method
 
 
 ALLOWED_CONFIDENCE = {"high", "medium", "low"}
@@ -44,6 +50,8 @@ def validate_lesson(data):
             if sid in section_ids:
                 raise ValueError(f"duplicate section id: {sid}")
             section_ids.add(sid)
+            if section.get("method") and not get_method(section["method"]):
+                raise ValueError(f"question.{qid}.section.{sid}.method is invalid")
             if section.get("kind") not in ALLOWED_SECTION_KINDS:
                 raise ValueError(f"question.{qid}.section.{sid}.kind is invalid")
             required_by_kind = {
@@ -61,7 +69,6 @@ def validate_lesson(data):
             raise ValueError(f"question.{qid}.selfCheck.correctIndex is invalid")
 
 
-ROOT = Path(__file__).resolve().parent.parent
 BOARD_DIR = ROOT / "references" / "lesson-board"
 
 
@@ -98,15 +105,34 @@ def render_kind_payload(section):
     return "".join(parts)
 
 
+def _method_tag(method_id: str | None) -> str:
+    if not method_id:
+        return ""
+    method = get_method(method_id)
+    if not method:
+        return ""
+    name = method.get("name", method_id)
+    return f'<span class="method-tag" data-method-id="{esc(method_id)}" title="{esc(method.get("description", ""))}">方法：{esc(name)}</span>'
+
+
 def render_section(question, section):
     concepts = esc(json.dumps([c["id"] for c in question["concepts"]], ensure_ascii=False))
     payload = render_kind_payload(section)
+    method_tag = _method_tag(section.get("method"))
     return (
         f'<section class="lesson-section kind-{esc(section["kind"])}" id="{esc(section["id"])}">'
-        f'<p class="section-kind">{esc(section["kind"])}</p><h2>{esc(section["title"])}</h2>'
+        f'<p class="section-kind">{esc(section["kind"])}</p><h2>{esc(section["title"])}</h2>{method_tag}'
         f'{payload}'
+        f'<div class="step-feedback-row">'
         f'<button type="button" class="step-feedback" data-feedback-action="not_understood" '
         f'data-step-id="{esc(section["id"])}" data-concept-ids="{concepts}">这一步没看懂</button>'
+        f'<button type="button" class="step-feedback secondary" data-feedback-action="need_method_hint" '
+        f'data-step-id="{esc(section["id"])}" data-concept-ids="{concepts}">需要方法提示</button>'
+        f'<button type="button" class="step-feedback secondary" data-feedback-action="need_timed_practice" '
+        f'data-step-id="{esc(section["id"])}" data-concept-ids="{concepts}">限时训练</button>'
+        f'<button type="button" class="step-feedback secondary" data-feedback-action="need_error_review" '
+        f'data-step-id="{esc(section["id"])}" data-concept-ids="{concepts}">加入错题本</button>'
+        f'</div>'
         '</section>'
     )
 

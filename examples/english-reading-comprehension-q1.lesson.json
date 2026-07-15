@@ -27,6 +27,7 @@
         {
           "id": "signal-words",
           "kind": "rule",
+          "method": "english_10_days_100",
           "title": "三类信号词",
           "paragraphs": [
             "情感形容词：wonderful, disappointing, alarming, remarkable 等。",
@@ -46,6 +47,7 @@
         {
           "id": "example",
           "kind": "example",
+          "method": "english_loop_review",
           "title": "示例",
           "paragraphs": [
             "原文：The new policy may sound appealing. However, its long-term effects remain doubtful.",

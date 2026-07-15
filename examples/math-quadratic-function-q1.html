@@ -197,6 +197,19 @@ body {
   letter-spacing: 0.5px;
 }
 
+.method-tag {
+  display: inline-block;
+  margin: 0 0 12px 8px;
+  padding: 2px 10px;
+  border: 1px solid var(--focus);
+  border-radius: var(--radius);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--focus);
+  background: rgba(27, 54, 93, 0.06);
+  cursor: help;
+}
+
 .lesson-section h2 {
   margin: 0 0 16px;
   font: 21px/1.4 var(--font-serif);
@@ -362,8 +375,14 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
-.step-feedback {
+.step-feedback-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-top: 16px;
+}
+
+.step-feedback {
   font-size: 14px;
   color: var(--text-muted);
   background: transparent;
@@ -372,6 +391,14 @@ button:focus-visible {
 
 .step-feedback:hover {
   background: var(--surface-muted);
+  border-style: solid;
+}
+
+.step-feedback.secondary {
+  font-size: 13px;
+  padding: 6px 12px;
+  min-height: 36px;
+  color: var(--text-secondary);
   border-style: solid;
 }
 
@@ -501,7 +528,7 @@ button:focus-visible {
     </header>
     <nav class="question-nav" aria-label="小问导航"><button type="button" data-question-target="q1">开口方向与对称轴</button></nav>
     <div class="lesson-layout">
-      <main id="lesson-main" tabindex="-1"><article class="question" data-question-id="q1"><p class="objective">根据二次函数 y = ax² + bx + c 的图像或系数，判断开口方向和对称轴位置。</p><div class="book-reference"><strong>对照纸质题：</strong>人教版九年级上册 §22.1 二次函数的图象和性质</div><section class="lesson-section kind-reasoning" id="what-is-asked"><p class="section-kind">reasoning</p><h2>这一问在问什么</h2><p>题目给出一个二次函数的部分信息（可能是解析式、表格或图像），要求判断：</p><p>1. 抛物线开口向上还是向下；</p><p>2. 对称轴是 y 轴、在 y 轴左侧还是右侧。</p><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="what-is-asked" data-concept-ids="[&quot;math_9a_rjb_cpt16&quot;, &quot;math_9a_rjb_cpt17&quot;, &quot;math_9a_rjb_cpt21&quot;]">这一步没看懂</button></section><section class="lesson-section kind-definition" id="definition-quadratic"><p class="section-kind">definition</p><h2>什么是二次函数</h2><p>形如 y = ax² + bx + c（a ≠ 0）的函数叫做二次函数。</p><p>其中 a 决定开口方向，b 与 a 共同决定对称轴位置。</p><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="definition-quadratic" data-concept-ids="[&quot;math_9a_rjb_cpt16&quot;, &quot;math_9a_rjb_cpt17&quot;, &quot;math_9a_rjb_cpt21&quot;]">这一步没看懂</button></section><section class="lesson-section kind-rule" id="opening-direction"><p class="section-kind">rule</p><h2>开口方向由 a 决定</h2><p>当 a &gt; 0 时，抛物线开口向上；当 a &lt; 0 时，抛物线开口向下。</p><p>|a| 越大，抛物线开口越窄；|a| 越小，开口越宽。</p><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="opening-direction" data-concept-ids="[&quot;math_9a_rjb_cpt16&quot;, &quot;math_9a_rjb_cpt17&quot;, &quot;math_9a_rjb_cpt21&quot;]">这一步没看懂</button></section><section class="lesson-section kind-rule" id="symmetry-axis"><p class="section-kind">rule</p><h2>对称轴公式</h2><p>二次函数 y = ax² + bx + c 的对称轴是直线 x = -b/(2a)。</p><p>若 b = 0，对称轴为 y 轴；若 a、b 同号，对称轴在 y 轴左侧；若 a、b 异号，对称轴在 y 轴右侧。</p><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="symmetry-axis" data-concept-ids="[&quot;math_9a_rjb_cpt16&quot;, &quot;math_9a_rjb_cpt17&quot;, &quot;math_9a_rjb_cpt21&quot;]">这一步没看懂</button></section><section class="lesson-section kind-example" id="example"><p class="section-kind">example</p><h2>例题演示</h2><p>已知 y = -2x² + 4x + 1。</p><p>因为 a = -2 &lt; 0，所以开口向下。</p><p>对称轴 x = -4/(2×(-2)) = 1，在 y 轴右侧。</p><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="example" data-concept-ids="[&quot;math_9a_rjb_cpt16&quot;, &quot;math_9a_rjb_cpt17&quot;, &quot;math_9a_rjb_cpt21&quot;]">这一步没看懂</button></section><section class="lesson-section kind-answer" id="final-answer"><p class="section-kind">answer</p><h2>答题要点</h2><p class="answer-value">开口向下，对称轴为直线 x = 1（在 y 轴右侧）。</p><p>a 的符号决定开口方向；对称轴公式 x = -b/(2a) 给出位置。</p><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="final-answer" data-concept-ids="[&quot;math_9a_rjb_cpt16&quot;, &quot;math_9a_rjb_cpt17&quot;, &quot;math_9a_rjb_cpt21&quot;]">这一步没看懂</button></section><section class="self-check" data-check-id="check-q1" data-correct-index="1"><h2>30 秒自检</h2><p>若二次函数 y = 3x² - 6x + 2，下列判断正确的是？</p><div class="self-check-choices"><button type="button" data-self-check-index="0">开口向上，对称轴在 y 轴左侧</button><button type="button" data-self-check-index="1">开口向上，对称轴在 y 轴右侧</button><button type="button" data-self-check-index="2">开口向下，对称轴为 y 轴</button></div><p class="self-check-result" aria-live="polite"></p></section></article></main>
+      <main id="lesson-main" tabindex="-1"><article class="question" data-question-id="q1"><p class="objective">根据二次函数 y = ax² + bx + c 的图像或系数，判断开口方向和对称轴位置。</p><div class="book-reference"><strong>对照纸质题：</strong>人教版九年级上册 §22.1 二次函数的图象和性质</div><section class="lesson-section kind-reasoning" id="what-is-asked"><p class="section-kind">reasoning</p><h2>这一问在问什么</h2><span class="method-tag" data-method-id="math_five_step" title="数学解题要流程化：知识点→题干拆解→翻译转化→正推逆推→复盘检查。">方法：五步做题思路</span><p>题目给出一个二次函数的部分信息（可能是解析式、表格或图像），要求判断：</p><p>1. 抛物线开口向上还是向下；</p><p>2. 对称轴是 y 轴、在 y 轴左侧还是右侧。</p><div class="step-feedback-row"><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="what-is-asked" data-concept-ids="[&quot;math_9a_rjb_cpt16&quot;, &quot;math_9a_rjb_cpt17&quot;, &quot;math_9a_rjb_cpt21&quot;]">这一步没看懂</button><button type="button" class="step-feedback secondary" data-feedback-action="need_method_hint" data-step-id="what-is-asked" data-concept-ids="[&quot;math_9a_rjb_cpt16&quot;, &quot;math_9a_rjb_cpt17&quot;, &quot;math_9a_rjb_cpt21&quot;]">需要方法提示</button><button type="button" class="step-feedback secondary" data-feedback-action="need_timed_practice" data-step-id="what-is-asked" data-concept-ids="[&quot;math_9a_rjb_cpt16&quot;, &quot;math_9a_rjb_cpt17&quot;, &quot;math_9a_rjb_cpt21&quot;]">限时训练</button><button type="button" class="step-feedback secondary" data-feedback-action="need_error_review" data-step-id="what-is-asked" data-concept-ids="[&quot;math_9a_rjb_cpt16&quot;, &quot;math_9a_rjb_cpt17&quot;, &quot;math_9a_rjb_cpt21&quot;]">加入错题本</button></div></section><section class="lesson-section kind-definition" id="definition-quadratic"><p class="section-kind">definition</p><h2>什么是二次函数</h2><p>形如 y = ax² + bx + c（a ≠ 0）的函数叫做二次函数。</p><p>其中 a 决定开口方向，b 与 a 共同决定对称轴位置。</p><div class="step-feedback-row"><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="definition-quadratic" data-concept-ids="[&quot;math_9a_rjb_cpt16&quot;, &quot;math_9a_rjb_cpt17&quot;, &quot;math_9a_rjb_cpt21&quot;]">这一步没看懂</button><button type="button" class="step-feedback secondary" data-feedback-action="need_method_hint" data-step-id="definition-quadratic" data-concept-ids="[&quot;math_9a_rjb_cpt16&quot;, &quot;math_9a_rjb_cpt17&quot;, &quot;math_9a_rjb_cpt21&quot;]">需要方法提示</button><button type="button" class="step-feedback secondary" data-feedback-action="need_timed_practice" data-step-id="definition-quadratic" data-concept-ids="[&quot;math_9a_rjb_cpt16&quot;, &quot;math_9a_rjb_cpt17&quot;, &quot;math_9a_rjb_cpt21&quot;]">限时训练</button><button type="button" class="step-feedback secondary" data-feedback-action="need_error_review" data-step-id="definition-quadratic" data-concept-ids="[&quot;math_9a_rjb_cpt16&quot;, &quot;math_9a_rjb_cpt17&quot;, &quot;math_9a_rjb_cpt21&quot;]">加入错题本</button></div></section><section class="lesson-section kind-rule" id="opening-direction"><p class="section-kind">rule</p><h2>开口方向由 a 决定</h2><span class="method-tag" data-method-id="math_translation" title="学霸与学渣的根本区别在于从题干到知识点的翻译速度和准确性。">方法：翻译转化思维</span><p>当 a &gt; 0 时，抛物线开口向上；当 a &lt; 0 时，抛物线开口向下。</p><p>|a| 越大，抛物线开口越窄；|a| 越小，开口越宽。</p><div class="step-feedback-row"><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="opening-direction" data-concept-ids="[&quot;math_9a_rjb_cpt16&quot;, &quot;math_9a_rjb_cpt17&quot;, &quot;math_9a_rjb_cpt21&quot;]">这一步没看懂</button><button type="button" class="step-feedback secondary" data-feedback-action="need_method_hint" data-step-id="opening-direction" data-concept-ids="[&quot;math_9a_rjb_cpt16&quot;, &quot;math_9a_rjb_cpt17&quot;, &quot;math_9a_rjb_cpt21&quot;]">需要方法提示</button><button type="button" class="step-feedback secondary" data-feedback-action="need_timed_practice" data-step-id="opening-direction" data-concept-ids="[&quot;math_9a_rjb_cpt16&quot;, &quot;math_9a_rjb_cpt17&quot;, &quot;math_9a_rjb_cpt21&quot;]">限时训练</button><button type="button" class="step-feedback secondary" data-feedback-action="need_error_review" data-step-id="opening-direction" data-concept-ids="[&quot;math_9a_rjb_cpt16&quot;, &quot;math_9a_rjb_cpt17&quot;, &quot;math_9a_rjb_cpt21&quot;]">加入错题本</button></div></section><section class="lesson-section kind-rule" id="symmetry-axis"><p class="section-kind">rule</p><h2>对称轴公式</h2><p>二次函数 y = ax² + bx + c 的对称轴是直线 x = -b/(2a)。</p><p>若 b = 0，对称轴为 y 轴；若 a、b 同号，对称轴在 y 轴左侧；若 a、b 异号，对称轴在 y 轴右侧。</p><div class="step-feedback-row"><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="symmetry-axis" data-concept-ids="[&quot;math_9a_rjb_cpt16&quot;, &quot;math_9a_rjb_cpt17&quot;, &quot;math_9a_rjb_cpt21&quot;]">这一步没看懂</button><button type="button" class="step-feedback secondary" data-feedback-action="need_method_hint" data-step-id="symmetry-axis" data-concept-ids="[&quot;math_9a_rjb_cpt16&quot;, &quot;math_9a_rjb_cpt17&quot;, &quot;math_9a_rjb_cpt21&quot;]">需要方法提示</button><button type="button" class="step-feedback secondary" data-feedback-action="need_timed_practice" data-step-id="symmetry-axis" data-concept-ids="[&quot;math_9a_rjb_cpt16&quot;, &quot;math_9a_rjb_cpt17&quot;, &quot;math_9a_rjb_cpt21&quot;]">限时训练</button><button type="button" class="step-feedback secondary" data-feedback-action="need_error_review" data-step-id="symmetry-axis" data-concept-ids="[&quot;math_9a_rjb_cpt16&quot;, &quot;math_9a_rjb_cpt17&quot;, &quot;math_9a_rjb_cpt21&quot;]">加入错题本</button></div></section><section class="lesson-section kind-example" id="example"><p class="section-kind">example</p><h2>例题演示</h2><span class="method-tag" data-method-id="math_problem_driven_inverse" title="从问题出发倒推需要的信息，再回题干找对应条件。">方法：问题导向逆推</span><p>已知 y = -2x² + 4x + 1。</p><p>因为 a = -2 &lt; 0，所以开口向下。</p><p>对称轴 x = -4/(2×(-2)) = 1，在 y 轴右侧。</p><div class="step-feedback-row"><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="example" data-concept-ids="[&quot;math_9a_rjb_cpt16&quot;, &quot;math_9a_rjb_cpt17&quot;, &quot;math_9a_rjb_cpt21&quot;]">这一步没看懂</button><button type="button" class="step-feedback secondary" data-feedback-action="need_method_hint" data-step-id="example" data-concept-ids="[&quot;math_9a_rjb_cpt16&quot;, &quot;math_9a_rjb_cpt17&quot;, &quot;math_9a_rjb_cpt21&quot;]">需要方法提示</button><button type="button" class="step-feedback secondary" data-feedback-action="need_timed_practice" data-step-id="example" data-concept-ids="[&quot;math_9a_rjb_cpt16&quot;, &quot;math_9a_rjb_cpt17&quot;, &quot;math_9a_rjb_cpt21&quot;]">限时训练</button><button type="button" class="step-feedback secondary" data-feedback-action="need_error_review" data-step-id="example" data-concept-ids="[&quot;math_9a_rjb_cpt16&quot;, &quot;math_9a_rjb_cpt17&quot;, &quot;math_9a_rjb_cpt21&quot;]">加入错题本</button></div></section><section class="lesson-section kind-answer" id="final-answer"><p class="section-kind">answer</p><h2>答题要点</h2><p class="answer-value">开口向下，对称轴为直线 x = 1（在 y 轴右侧）。</p><p>a 的符号决定开口方向；对称轴公式 x = -b/(2a) 给出位置。</p><div class="step-feedback-row"><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="final-answer" data-concept-ids="[&quot;math_9a_rjb_cpt16&quot;, &quot;math_9a_rjb_cpt17&quot;, &quot;math_9a_rjb_cpt21&quot;]">这一步没看懂</button><button type="button" class="step-feedback secondary" data-feedback-action="need_method_hint" data-step-id="final-answer" data-concept-ids="[&quot;math_9a_rjb_cpt16&quot;, &quot;math_9a_rjb_cpt17&quot;, &quot;math_9a_rjb_cpt21&quot;]">需要方法提示</button><button type="button" class="step-feedback secondary" data-feedback-action="need_timed_practice" data-step-id="final-answer" data-concept-ids="[&quot;math_9a_rjb_cpt16&quot;, &quot;math_9a_rjb_cpt17&quot;, &quot;math_9a_rjb_cpt21&quot;]">限时训练</button><button type="button" class="step-feedback secondary" data-feedback-action="need_error_review" data-step-id="final-answer" data-concept-ids="[&quot;math_9a_rjb_cpt16&quot;, &quot;math_9a_rjb_cpt17&quot;, &quot;math_9a_rjb_cpt21&quot;]">加入错题本</button></div></section><section class="self-check" data-check-id="check-q1" data-correct-index="1"><h2>30 秒自检</h2><p>若二次函数 y = 3x² - 6x + 2，下列判断正确的是？</p><div class="self-check-choices"><button type="button" data-self-check-index="0">开口向上，对称轴在 y 轴左侧</button><button type="button" data-self-check-index="1">开口向上，对称轴在 y 轴右侧</button><button type="button" data-self-check-index="2">开口向下，对称轴为 y 轴</button></div><p class="self-check-result" aria-live="polite"></p></section></article></main>
       <aside class="lesson-rail" aria-label="学习路线"><ol class="rail-steps"><li>术语</li><li>识别</li><li>推理</li><li>辨析</li><li>自检</li></ol></aside>
     </div>
     <div id="suggested-next-task" class="suggested-task" hidden aria-live="polite"></div>
@@ -513,7 +540,7 @@ button:focus-visible {
     </div>
     <div id="feedback-message" class="sr-status" aria-live="polite"></div>
   </div>
-  <script id="lesson-data" type="application/json">{"schemaVersion": 1, "lessonId": "math-quadratic-function-2026-07-15-q1", "subject": "math", "title": "二次函数 · 第 1 问：由图像判断开口方向与对称轴", "questions": [{"id": "q1", "title": "开口方向与对称轴", "objective": "根据二次函数 y = ax² + bx + c 的图像或系数，判断开口方向和对称轴位置。", "bookReference": "人教版九年级上册 §22.1 二次函数的图象和性质", "concepts": [{"id": "math_9a_rjb_cpt16", "name": "二次函数", "confidence": "high"}, {"id": "math_9a_rjb_cpt17", "name": "二次函数 y = ax² 的图象", "confidence": "high"}, {"id": "math_9a_rjb_cpt21", "name": "二次函数图象的平移", "confidence": "medium"}], "sections": [{"id": "what-is-asked", "kind": "reasoning", "title": "这一问在问什么", "paragraphs": ["题目给出一个二次函数的部分信息（可能是解析式、表格或图像），要求判断：", "1. 抛物线开口向上还是向下；", "2. 对称轴是 y 轴、在 y 轴左侧还是右侧。"]}, {"id": "definition-quadratic", "kind": "definition", "title": "什么是二次函数", "paragraphs": ["形如 y = ax² + bx + c（a ≠ 0）的函数叫做二次函数。", "其中 a 决定开口方向，b 与 a 共同决定对称轴位置。"]}, {"id": "opening-direction", "kind": "rule", "title": "开口方向由 a 决定", "paragraphs": ["当 a > 0 时，抛物线开口向上；当 a < 0 时，抛物线开口向下。", "|a| 越大，抛物线开口越窄；|a| 越小，开口越宽。"]}, {"id": "symmetry-axis", "kind": "rule", "title": "对称轴公式", "paragraphs": ["二次函数 y = ax² + bx + c 的对称轴是直线 x = -b/(2a)。", "若 b = 0，对称轴为 y 轴；若 a、b 同号，对称轴在 y 轴左侧；若 a、b 异号，对称轴在 y 轴右侧。"]}, {"id": "example", "kind": "example", "title": "例题演示", "paragraphs": ["已知 y = -2x² + 4x + 1。", "因为 a = -2 < 0，所以开口向下。", "对称轴 x = -4/(2×(-2)) = 1，在 y 轴右侧。"]}, {"id": "final-answer", "kind": "answer", "title": "答题要点", "answer": "开口向下，对称轴为直线 x = 1（在 y 轴右侧）。", "evidence": "a 的符号决定开口方向；对称轴公式 x = -b/(2a) 给出位置。"}], "selfCheck": {"id": "check-q1", "prompt": "若二次函数 y = 3x² - 6x + 2，下列判断正确的是？", "choices": ["开口向上，对称轴在 y 轴左侧", "开口向上，对称轴在 y 轴右侧", "开口向下，对称轴为 y 轴"], "correctIndex": 1, "explanation": "a = 3 > 0 开口向上；对称轴 x = -(-6)/(2×3) = 1 > 0，在 y 轴右侧。"}}]}</script>
+  <script id="lesson-data" type="application/json">{"schemaVersion": 1, "lessonId": "math-quadratic-function-2026-07-15-q1", "subject": "math", "title": "二次函数 · 第 1 问：由图像判断开口方向与对称轴", "questions": [{"id": "q1", "title": "开口方向与对称轴", "objective": "根据二次函数 y = ax² + bx + c 的图像或系数，判断开口方向和对称轴位置。", "bookReference": "人教版九年级上册 §22.1 二次函数的图象和性质", "concepts": [{"id": "math_9a_rjb_cpt16", "name": "二次函数", "confidence": "high"}, {"id": "math_9a_rjb_cpt17", "name": "二次函数 y = ax² 的图象", "confidence": "high"}, {"id": "math_9a_rjb_cpt21", "name": "二次函数图象的平移", "confidence": "medium"}], "sections": [{"id": "what-is-asked", "kind": "reasoning", "method": "math_five_step", "title": "这一问在问什么", "paragraphs": ["题目给出一个二次函数的部分信息（可能是解析式、表格或图像），要求判断：", "1. 抛物线开口向上还是向下；", "2. 对称轴是 y 轴、在 y 轴左侧还是右侧。"]}, {"id": "definition-quadratic", "kind": "definition", "title": "什么是二次函数", "paragraphs": ["形如 y = ax² + bx + c（a ≠ 0）的函数叫做二次函数。", "其中 a 决定开口方向，b 与 a 共同决定对称轴位置。"]}, {"id": "opening-direction", "kind": "rule", "method": "math_translation", "title": "开口方向由 a 决定", "paragraphs": ["当 a > 0 时，抛物线开口向上；当 a < 0 时，抛物线开口向下。", "|a| 越大，抛物线开口越窄；|a| 越小，开口越宽。"]}, {"id": "symmetry-axis", "kind": "rule", "title": "对称轴公式", "paragraphs": ["二次函数 y = ax² + bx + c 的对称轴是直线 x = -b/(2a)。", "若 b = 0，对称轴为 y 轴；若 a、b 同号，对称轴在 y 轴左侧；若 a、b 异号，对称轴在 y 轴右侧。"]}, {"id": "example", "kind": "example", "method": "math_problem_driven_inverse", "title": "例题演示", "paragraphs": ["已知 y = -2x² + 4x + 1。", "因为 a = -2 < 0，所以开口向下。", "对称轴 x = -4/(2×(-2)) = 1，在 y 轴右侧。"]}, {"id": "final-answer", "kind": "answer", "title": "答题要点", "answer": "开口向下，对称轴为直线 x = 1（在 y 轴右侧）。", "evidence": "a 的符号决定开口方向；对称轴公式 x = -b/(2a) 给出位置。"}], "selfCheck": {"id": "check-q1", "prompt": "若二次函数 y = 3x² - 6x + 2，下列判断正确的是？", "choices": ["开口向上，对称轴在 y 轴左侧", "开口向上，对称轴在 y 轴右侧", "开口向下，对称轴为 y 轴"], "correctIndex": 1, "explanation": "a = 3 > 0 开口向上；对称轴 x = -(-6)/(2×3) = 1 > 0，在 y 轴右侧。"}}]}</script>
   <script type="module">export const FEEDBACK_QUEUE_KEY = 'study_feedback_queue_v1';
 
 const ALLOWED_ACTIONS = new Set([
@@ -522,6 +549,9 @@ const ALLOWED_ACTIONS = new Set([
   'understood',
   'self_check_passed',
   'self_check_failed',
+  'need_method_hint',
+  'need_timed_practice',
+  'need_error_review',
 ]);
 
 export function createFeedbackEvent({
@@ -625,7 +655,10 @@ function renderSuggestedTask(documentRef, task) {
     return;
   }
   container.hidden = false;
-  container.innerHTML = `<span class="suggested-label">建议下一步</span><span class="suggested-body">${task.priority} · ${task.concept_name}：${task.action} — ${task.deliverable}</span>`;
+  const methodLine = task.method && task.method_tip
+    ? `（建议方法：${task.method_tip}）`
+    : '';
+  container.innerHTML = `<span class="suggested-label">建议下一步</span><span class="suggested-body">${task.priority} · ${task.concept_name}：${task.action} — ${task.deliverable} ${methodLine}</span>`;
 }
 
 export function buildFeedbackPrompt(event, lesson) {
@@ -635,6 +668,12 @@ export function buildFeedbackPrompt(event, lesson) {
       ? '需要一个更简单的例题'
       : event.action === 'understood'
       ? '理解了，但希望再确认一下'
+      : event.action === 'need_method_hint'
+      ? '需要方法提示：这一步该用什么方法思考'
+      : event.action === 'need_timed_practice'
+      ? '需要限时训练：想练速度和节奏'
+      : event.action === 'need_error_review'
+      ? '需要错题重做：这道题要进入错题本'
       : '这一步没看懂';
   return `${lesson.title}，${question?.title ?? event.question_id}，步骤 ${event.step_id}：${actionText}。请从更基础的定义重新解释。`;
 }

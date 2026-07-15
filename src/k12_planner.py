@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from src.k12_kgraph_query import ALL_SUBJECTS, K12_SUBJECTS, get_node, get_prerequisites
+from src.study_methods import method_tip, suggest_method
 
 STATE_PATH = ROOT / "data" / "learning-state.json"
 PLAN_JSON_PATH = ROOT / "data" / "learning-plan.json"
@@ -97,6 +98,12 @@ def _concept_name_and_definition(concept_id: str, subject: str | None) -> tuple[
     return node.get("name", concept_id), props.get("definition", "")
 
 
+def _latest_action(evidence: list) -> str | None:
+    if not evidence:
+        return None
+    return evidence[-1].get("action")
+
+
 def build_tasks(state: dict, subject: str | None = None, max_tasks: int = 5, max_focus: int = 3) -> list:
     """Generate prioritized tasks for one subject (or all subjects if subject is None)."""
     concepts = _filter_by_subject(state, subject)
@@ -117,7 +124,7 @@ def build_tasks(state: dict, subject: str | None = None, max_tasks: int = 5, max
             "self_check_failed": "自检失败",
             "need_example": "请求例题",
         }.get(action, action or "状态为需补基础")
-        tasks.append({
+        task = {
             "id": f"t{len(tasks) + 1}",
             "priority": "P0",
             "subject": subj,
@@ -126,7 +133,12 @@ def build_tasks(state: dict, subject: str | None = None, max_tasks: int = 5, max
             "action": "补基础",
             "evidence": f"状态 {data.get('state')}（{action_label}）",
             "deliverable": _make_deliverable(name, definition, is_target=True),
-        })
+        }
+        method = suggest_method(subj, "P0", action=action)
+        if method:
+            task["method"] = method["id"]
+            task["method_tip"] = method["description"]
+        tasks.append(task)
         focus_ids.append(cid)
         used_ids.add(cid)
 
@@ -146,16 +158,22 @@ def build_tasks(state: dict, subject: str | None = None, max_tasks: int = 5, max
         prerequisite_steps.sort(key=lambda x: (x["depth"], x["name"]))
         remaining = max_tasks - len(tasks)
         for step in prerequisite_steps[:remaining]:
-            tasks.append({
+            subj = subject or _subject_from_id(step["id"])
+            task = {
                 "id": f"t{len(tasks) + 1}",
                 "priority": "P1",
-                "subject": subject or _subject_from_id(step["id"]),
+                "subject": subj,
                 "concept_id": step["id"],
                 "concept_name": step["name"],
                 "action": "先修补漏",
                 "evidence": f"{step['depth']} 层先修：{step.get('edge_evidence', '')}" if step.get("edge_evidence") else f"{step['depth']} 层先修",
                 "deliverable": _make_deliverable(step["name"], step.get("definition", ""), is_target=False),
-            })
+            }
+            method = suggest_method(subj, "P1")
+            if method:
+                task["method"] = method["id"]
+                task["method_tip"] = method["description"]
+            tasks.append(task)
 
     learning = [
         (cid, data) for cid, data in concepts
@@ -166,7 +184,8 @@ def build_tasks(state: dict, subject: str | None = None, max_tasks: int = 5, max
     for cid, data in learning[:remaining]:
         subj = subject or _subject_from_id(cid)
         name, definition = _concept_name_and_definition(cid, subj)
-        tasks.append({
+        action = _latest_action(data.get("evidence", []))
+        task = {
             "id": f"t{len(tasks) + 1}",
             "priority": "P2",
             "subject": subj,
@@ -175,7 +194,12 @@ def build_tasks(state: dict, subject: str | None = None, max_tasks: int = 5, max
             "action": "继续学习",
             "evidence": "状态为学习中，需要持续投入",
             "deliverable": _make_deliverable(name, definition, is_target=False),
-        })
+        }
+        method = suggest_method(subj, "P2", action=action)
+        if method:
+            task["method"] = method["id"]
+            task["method_tip"] = method["description"]
+        tasks.append(task)
 
     return tasks
 

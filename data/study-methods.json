@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "source": "《高三突围：高三党从入门到精通》",
+  "methods": [
+    {
+      "id": "three_color_pen",
+      "name": "三色笔刷题法",
+      "subjects": ["math", "physics", "chemistry", "biology", "politics"],
+      "priorities": ["P0"],
+      "actions": ["self_check_failed"],
+      "description": "用黑、蓝、红三色区分考试时间内完成、超时完成和错误，判断该补基础、练速度还是做专题。",
+      "steps": [
+        "黑笔：规定考试时间内能写多少写多少。",
+        "蓝笔：考试时间结束后，继续完成因不熟练或时间不够未完成的题。",
+        "红笔：批改订正所有内容。",
+        "分析：黑笔<60%补基础，蓝笔多练速度，红笔多专题突破。"
+      ],
+      "page": "第 117–120 页"
+    },
+    {
+      "id": "stopwatch_practice",
+      "name": "秒表刷题法",
+      "subjects": ["math", "physics", "chemistry", "biology", "english", "chinese", "politics"],
+      "priorities": ["P2"],
+      "actions": ["need_timed_practice"],
+      "description": "速度由自我期待决定；先强迫自己快起来，潜意识才会习惯快。",
+      "steps": [
+        "第一阶段 5 天：每天 1 套题，只追求速度，不考虑正确率。",
+        "第二阶段 5 天：从已做试卷中选 2 张重做，每天比规定时间提前 30 分钟完成。",
+        "简单批改即可，不要仔细订正，以免破坏刚建立的快速感。"
+      ],
+      "page": "第 120–122 页"
+    },
+    {
+      "id": "reverse_reconstruction",
+      "name": "逆向重构法",
+      "subjects": ["math", "physics", "chemistry", "biology"],
+      "priorities": ["P0"],
+      "actions": ["not_understood", "need_error_review"],
+      "description": "以题目为图纸，缺什么补什么，是二轮最高效的查漏补缺方式。",
+      "steps": [
+        "严格批改，圈出不会、重点、难点、错题。",
+        "每道目标题扫视解析前两句，定位知识点。",
+        "回教材理解基础概念、公式、黑体字。",
+        "看复习资料掌握结论、例题、典型解法。",
+        "做 3 道同类分类题，直到能独立解答。",
+        "重新独立做目标题，最后总结梳理。"
+      ],
+      "page": "第 122–125 页"
+    },
+    {
+      "id": "two_x_rule",
+      "name": "2 倍法则",
+      "subjects": ["math", "physics", "chemistry", "biology"],
+      "priorities": ["P0", "P1"],
+      "actions": ["not_understood"],
+      "description": "避免在难题上死磕或过早放弃，用 2 倍考试时间来判断是否继续。",
+      "steps": [
+        "确定该题在真题中可能出现的位置，得出考试应花时间。",
+        "乘以 2，作为思考上限。",
+        "到上限仍无思路：看答案/求助。",
+        "看完答案后再给一个 2 倍时间；若 4 倍时间仍没解决，暂时放弃。"
+      ],
+      "page": "第 125–126 页"
+    },
+    {
+      "id": "copy_card_error_book",
+      "name": "复印卡片法",
+      "subjects": ["math", "physics", "chemistry", "biology", "english", "politics"],
+      "priorities": ["P0", "P2"],
+      "actions": ["need_error_review", "self_check_failed"],
+      "description": "错题本的价值在于反复重做直到形成长期记忆；用复印和裁剪节省时间。",
+      "steps": [
+        "复印：当天错题所在页复印一份。",
+        "裁剪：剪下错题，修正液覆盖原答案和标记。",
+        "背面只写正确答案和解析出处。",
+        "分类：放入 5 层文件夹第 1 层。",
+        "复习：每天 5 个 10 分钟，做对升级，做错留级；5 级全过可扔掉。"
+      ],
+      "page": "第 145–151 页"
+    },
+    {
+      "id": "time_blocking",
+      "name": "时间分块法",
+      "subjects": ["math", "physics", "chemistry", "biology", "english", "chinese", "politics"],
+      "priorities": ["P0", "P1", "P2"],
+      "actions": [],
+      "description": "以时间块为单位安排任务，用专注比替代任务完成率来衡量效率。",
+      "steps": [
+        "把当天可自行安排的时间按 30 分钟或 1 小时切成时间块。",
+        "给每个时间块分配适量任务。",
+        "严格执行：到点开始，到点结束。",
+        "每完成一个块按 10 分制打分，统计专注比。"
+      ],
+      "page": "第 99–106 页"
+    },
+    {
+      "id": "math_five_step",
+      "name": "五步做题思路",
+      "subjects": ["math"],
+      "priorities": ["P0", "P1"],
+      "actions": ["need_method_hint"],
+      "description": "数学解题要流程化：知识点→题干拆解→翻译转化→正推逆推→复盘检查。",
+      "steps": [
+        "确定章节知识点、核心知识点、常考知识点。",
+        "把题目拆解成子题干。",
+        "翻译转化：把题干变回知识点。",
+        "从题干正推，从问题逆推。",
+        "审慎计算，规范过程，复盘总结。"
+      ],
+      "page": "第 269 页"
+    },
+    {
+      "id": "math_translation",
+      "name": "翻译转化思维",
+      "subjects": ["math"],
+      "priorities": ["P0", "P1"],
+      "actions": ["need_method_hint"],
+      "description": "学霸与学渣的根本区别在于从题干到知识点的翻译速度和准确性。",
+      "steps": [
+        "看到条件立刻反应背后知识点。",
+        "确定知识点后，再想它在本题中的作用。",
+        "要求自己每个题干都要用到，没有无效题干。"
+      ],
+      "page": "第 271 页、第 277–278 页"
+    },
+    {
+      "id": "math_problem_driven_inverse",
+      "name": "问题导向逆推",
+      "subjects": ["math"],
+      "priorities": ["P0", "P1"],
+      "actions": ["need_method_hint"],
+      "description": "从问题出发倒推需要的信息，再回题干找对应条件。",
+      "steps": [
+        "把问题拆解成“需要什么”。",
+        "看需要几个未知量，就需要几个方程。",
+        "从题干中找能提供方程的条件。",
+        "若条件不足，考虑求范围/最值，引入不等式。"
+      ],
+      "page": "第 270 页"
+    },
+    {
+      "id": "math_deconstruction",
+      "name": "解构思维 + 出题人意识",
+      "subjects": ["math"],
+      "priorities": ["P1", "P2"],
+      "actions": ["need_method_hint"],
+      "description": "数学题是乐高组合，会解构就会出题，也会解题。",
+      "steps": [
+        "把题目拆成“题干 1+题干 2+…+问题”。",
+        "思考每个条件对应什么知识点。",
+        "特殊一般化：把具体条件推广到一般形式。",
+        "换元素：对函数、图形、数值进行置换，衍生新题。"
+      ],
+      "page": "第 272 页、第 274–276 页"
+    },
+    {
+      "id": "math_brainstorm_network",
+      "name": "头脑风暴构建知识网络",
+      "subjects": ["math", "physics", "chemistry", "biology"],
+      "priorities": ["P1"],
+      "actions": ["need_method_hint"],
+      "description": "打牢基础不能只看，要闭眼回忆、核对、补漏、练例题。",
+      "steps": [
+        "看目录标题，回忆该节重要知识点、题型、易错点、公式。",
+        "翻开资料核对，用另一种颜色订正补充。",
+        "针对漏洞练习对应例题。",
+        "按章节依次推进。"
+      ],
+      "page": "第 286–291 页"
+    },
+    {
+      "id": "english_3500_words",
+      "name": "3500 词滚动背诵",
+      "subjects": ["english"],
+      "priorities": ["P0", "P1"],
+      "actions": ["need_method_hint"],
+      "description": "高考英语 145 分的前提是滚瓜烂熟掌握 4500 词左右，重复是记忆的唯一解。",
+      "steps": [
+        "准备乱序版高考 3500 词，每天 70 个，5 天背诵+2 天复习。",
+        "英→汉背一遍，汉→英复写检测，第二天先复习昨天。",
+        "50 天背完第一遍，第二遍每天 80 个，第三遍 90 个。"
+      ],
+      "page": "第 231–235 页"
+    },
+    {
+      "id": "english_10_days_100",
+      "name": "英语专项突破：10 天 100 篇",
+      "subjects": ["english"],
+      "priorities": ["P2"],
+      "actions": ["need_timed_practice"],
+      "description": "按题型集中大量突破，打造专属“灯泡区域”。",
+      "steps": [
+        "选择阅读、完形、改错、语法填空中的一科，10 天只做这一类。",
+        "100 篇来源按 3:2:5 分配：30 篇全国真题+20 篇较难地方卷+50 篇名校模拟。",
+        "每篇摘录知识点、短语、错因，按题型分类记录并附例句。"
+      ],
+      "page": "第 238–246 页"
+    },
+    {
+      "id": "english_loop_review",
+      "name": "循环复习 + 提速训练",
+      "subjects": ["english"],
+      "priorities": ["P2"],
+      "actions": ["need_error_review"],
+      "description": "英语依赖重复，回到原题重做是防止遗忘、固化速度的最佳方式。",
+      "steps": [
+        "按“阅读→完形→改错→语法填空”循环，每天从已做 100 篇中随机抽 3 篇重做。",
+        "重做时不能凭记忆，要从笔记找知识点完成解题。",
+        "刻意提速：阅读从 7 分钟逐步压到 5 分 30 秒。"
+      ],
+      "page": "第 247–249 页"
+    },
+    {
+      "id": "english_speed_listening",
+      "name": "循环加速听力训练法",
+      "subjects": ["english"],
+      "priorities": ["P2"],
+      "actions": ["need_timed_practice"],
+      "description": "听力不需要题型分类，核心是“听得懂”；通过精听+倍速训练把原速变成慢速。",
+      "steps": [
+        "每周一套高考听力真题，第 1 天做题+看原文摘录生词。",
+        "第 3-6 天按 1.2→1.4→1.6→1.8 倍速各听 2 遍。",
+        "第 7 天 2 倍速听 1 遍+原速重新做题。"
+      ],
+      "page": "第 254–266 页"
+    },
+    {
+      "id": "chinese_high_dim",
+      "name": "高维视角：出题人 + 阅卷人双重视角",
+      "subjects": ["chinese"],
+      "priorities": ["P0", "P1"],
+      "actions": ["need_method_hint"],
+      "description": "语文主观题要同时满足“出题人想让你答什么”和“阅卷人想看到什么”。",
+      "steps": [
+        "读题时不停逼问：作者为什么这样写？",
+        "向题目借模板：从题干关键词拆出答题结构。",
+        "视角转换：作者、出题人、学生、现实意义四个角度想答案。",
+        "组织答案多用四字词语，分点规范：①②③④。"
+      ],
+      "page": "第 201–207 页"
+    },
+    {
+      "id": "chinese_text_function",
+      "name": "按功能定位文本",
+      "subjects": ["chinese"],
+      "priorities": ["P0", "P1"],
+      "actions": ["need_method_hint"],
+      "description": "三类现代文是三种功能性文章，要证明你获得了相应能力。",
+      "steps": [
+        "论述类：边读边划分、总结、抓逻辑词；选项重点比对逻辑错误。",
+        "实用类：抓每则材料核心观点，按“排除—还原比对—扩大范围—强化主旨”做题。",
+        "文学类：用“人物、情节、环境、主旨”四个盒子装信息。"
+      ],
+      "page": "第 208–217 页"
+    },
+    {
+      "id": "chinese_understand_classical",
+      "name": "古代诗文：以读懂为核心",
+      "subjects": ["chinese"],
+      "priorities": ["P1"],
+      "actions": ["need_method_hint"],
+      "description": "文言和古诗最大的障碍是“读懂”，短期刻意训练可以形成足够应试的语感。",
+      "steps": [
+        "文言文：课内实词一字不差背熟；背课标 120 个实词。",
+        "古诗：先看诗题推测内容，细读注释并“逼”自己把注释组织进答案。",
+        "翻译：先看特殊句式，再按句式翻译，结合上下文推测。"
+      ],
+      "page": "第 217–222 页"
+    },
+    {
+      "id": "politics_keyword_memory",
+      "name": "政治关键词 + 框架记忆法",
+      "subjects": ["politics"],
+      "priorities": ["P0", "P1", "P2"],
+      "actions": ["need_method_hint"],
+      "description": "政治答题靠关键词踩分，背诵时先记框架再填关键词。",
+      "steps": [
+        "把每章内容整理成“大标题→小标题→关键词”三级框架。",
+        "用荧光笔标出答题时必须出现的术语。",
+        "做题时对照框架，检查答案是否覆盖关键词。"
+      ],
+      "page": "自编"
+    }
+  ]
+}

@@ -197,6 +197,19 @@ body {
   letter-spacing: 0.5px;
 }
 
+.method-tag {
+  display: inline-block;
+  margin: 0 0 12px 8px;
+  padding: 2px 10px;
+  border: 1px solid var(--focus);
+  border-radius: var(--radius);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--focus);
+  background: rgba(27, 54, 93, 0.06);
+  cursor: help;
+}
+
 .lesson-section h2 {
   margin: 0 0 16px;
   font: 21px/1.4 var(--font-serif);
@@ -362,8 +375,14 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
-.step-feedback {
+.step-feedback-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-top: 16px;
+}
+
+.step-feedback {
   font-size: 14px;
   color: var(--text-muted);
   background: transparent;
@@ -372,6 +391,14 @@ button:focus-visible {
 
 .step-feedback:hover {
   background: var(--surface-muted);
+  border-style: solid;
+}
+
+.step-feedback.secondary {
+  font-size: 13px;
+  padding: 6px 12px;
+  min-height: 36px;
+  color: var(--text-secondary);
   border-style: solid;
 }
 
@@ -501,7 +528,7 @@ button:focus-visible {
     </header>
     <nav class="question-nav" aria-label="小问导航"><button type="button" data-question-target="q1">推断作者态度</button></nav>
     <div class="lesson-layout">
-      <main id="lesson-main" tabindex="-1"><article class="question" data-question-id="q1"><p class="objective">通过识别观点词、转折词和情感色彩词，推断作者对某一话题的态度。</p><div class="book-reference"><strong>对照纸质题：</strong>高三英语阅读理解专项：观点态度题</div><section class="lesson-section kind-reasoning" id="what-is-asked"><p class="section-kind">reasoning</p><h2>这一问在问什么</h2><p>题目常见问法：What is the author&#x27;s attitude toward ...?</p><p>需要从字里行间判断作者是支持、反对、怀疑、客观还是担忧。</p><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="what-is-asked" data-concept-ids="[&quot;english_reading_inference&quot;, &quot;english_reading_attitude_words&quot;, &quot;english_reading_transition_words&quot;]">这一步没看懂</button></section><section class="lesson-section kind-rule" id="signal-words"><p class="section-kind">rule</p><h2>三类信号词</h2><p>情感形容词：wonderful, disappointing, alarming, remarkable 等。</p><p>转折连词：but, however, yet, unfortunately 等，常提示真实态度。</p><p>程度副词：merely, barely, extremely, undoubtedly 等，加强或削弱语气。</p><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="signal-words" data-concept-ids="[&quot;english_reading_inference&quot;, &quot;english_reading_attitude_words&quot;, &quot;english_reading_transition_words&quot;]">这一步没看懂</button></section><section class="lesson-section kind-rule" id="avoid-extreme"><p class="section-kind">rule</p><h2>避免过度推断</h2><p>作者态度题通常不会选带有强烈贬义或极端情绪的选项，除非原文有明确证据。</p><p>客观中立（objective/neutral）是常见正确选项，尤其在说明文中。</p><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="avoid-extreme" data-concept-ids="[&quot;english_reading_inference&quot;, &quot;english_reading_attitude_words&quot;, &quot;english_reading_transition_words&quot;]">这一步没看懂</button></section><section class="lesson-section kind-example" id="example"><p class="section-kind">example</p><h2>示例</h2><p>原文：The new policy may sound appealing. However, its long-term effects remain doubtful.</p><p>分析：However 转折后出现 doubtful，说明作者对新政策持怀疑态度。</p><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="example" data-concept-ids="[&quot;english_reading_inference&quot;, &quot;english_reading_attitude_words&quot;, &quot;english_reading_transition_words&quot;]">这一步没看懂</button></section><section class="lesson-section kind-answer" id="final-answer"><p class="section-kind">answer</p><h2>解题步骤</h2><p class="answer-value">1. 定位作者评价该话题的句子；2. 标记情感/转折词；3. 排除无依据和极端选项；4. 选择最贴合原文的态度词。</p><p>态度题答案必须来自原文表述，不能凭主观臆断。</p><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="final-answer" data-concept-ids="[&quot;english_reading_inference&quot;, &quot;english_reading_attitude_words&quot;, &quot;english_reading_transition_words&quot;]">这一步没看懂</button></section><section class="self-check" data-check-id="check-q1" data-correct-index="1"><h2>30 秒自检</h2><p>原文：The plan is ambitious; nevertheless, few experts believe it will succeed. 作者态度是？</p><div class="self-check-choices"><button type="button" data-self-check-index="0">Strongly supportive</button><button type="button" data-self-check-index="1">Skeptical</button><button type="button" data-self-check-index="2">Completely indifferent</button></div><p class="self-check-result" aria-live="polite"></p></section></article></main>
+      <main id="lesson-main" tabindex="-1"><article class="question" data-question-id="q1"><p class="objective">通过识别观点词、转折词和情感色彩词，推断作者对某一话题的态度。</p><div class="book-reference"><strong>对照纸质题：</strong>高三英语阅读理解专项：观点态度题</div><section class="lesson-section kind-reasoning" id="what-is-asked"><p class="section-kind">reasoning</p><h2>这一问在问什么</h2><p>题目常见问法：What is the author&#x27;s attitude toward ...?</p><p>需要从字里行间判断作者是支持、反对、怀疑、客观还是担忧。</p><div class="step-feedback-row"><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="what-is-asked" data-concept-ids="[&quot;english_reading_inference&quot;, &quot;english_reading_attitude_words&quot;, &quot;english_reading_transition_words&quot;]">这一步没看懂</button><button type="button" class="step-feedback secondary" data-feedback-action="need_method_hint" data-step-id="what-is-asked" data-concept-ids="[&quot;english_reading_inference&quot;, &quot;english_reading_attitude_words&quot;, &quot;english_reading_transition_words&quot;]">需要方法提示</button><button type="button" class="step-feedback secondary" data-feedback-action="need_timed_practice" data-step-id="what-is-asked" data-concept-ids="[&quot;english_reading_inference&quot;, &quot;english_reading_attitude_words&quot;, &quot;english_reading_transition_words&quot;]">限时训练</button><button type="button" class="step-feedback secondary" data-feedback-action="need_error_review" data-step-id="what-is-asked" data-concept-ids="[&quot;english_reading_inference&quot;, &quot;english_reading_attitude_words&quot;, &quot;english_reading_transition_words&quot;]">加入错题本</button></div></section><section class="lesson-section kind-rule" id="signal-words"><p class="section-kind">rule</p><h2>三类信号词</h2><span class="method-tag" data-method-id="english_10_days_100" title="按题型集中大量突破，打造专属“灯泡区域”。">方法：英语专项突破：10 天 100 篇</span><p>情感形容词：wonderful, disappointing, alarming, remarkable 等。</p><p>转折连词：but, however, yet, unfortunately 等，常提示真实态度。</p><p>程度副词：merely, barely, extremely, undoubtedly 等，加强或削弱语气。</p><div class="step-feedback-row"><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="signal-words" data-concept-ids="[&quot;english_reading_inference&quot;, &quot;english_reading_attitude_words&quot;, &quot;english_reading_transition_words&quot;]">这一步没看懂</button><button type="button" class="step-feedback secondary" data-feedback-action="need_method_hint" data-step-id="signal-words" data-concept-ids="[&quot;english_reading_inference&quot;, &quot;english_reading_attitude_words&quot;, &quot;english_reading_transition_words&quot;]">需要方法提示</button><button type="button" class="step-feedback secondary" data-feedback-action="need_timed_practice" data-step-id="signal-words" data-concept-ids="[&quot;english_reading_inference&quot;, &quot;english_reading_attitude_words&quot;, &quot;english_reading_transition_words&quot;]">限时训练</button><button type="button" class="step-feedback secondary" data-feedback-action="need_error_review" data-step-id="signal-words" data-concept-ids="[&quot;english_reading_inference&quot;, &quot;english_reading_attitude_words&quot;, &quot;english_reading_transition_words&quot;]">加入错题本</button></div></section><section class="lesson-section kind-rule" id="avoid-extreme"><p class="section-kind">rule</p><h2>避免过度推断</h2><p>作者态度题通常不会选带有强烈贬义或极端情绪的选项，除非原文有明确证据。</p><p>客观中立（objective/neutral）是常见正确选项，尤其在说明文中。</p><div class="step-feedback-row"><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="avoid-extreme" data-concept-ids="[&quot;english_reading_inference&quot;, &quot;english_reading_attitude_words&quot;, &quot;english_reading_transition_words&quot;]">这一步没看懂</button><button type="button" class="step-feedback secondary" data-feedback-action="need_method_hint" data-step-id="avoid-extreme" data-concept-ids="[&quot;english_reading_inference&quot;, &quot;english_reading_attitude_words&quot;, &quot;english_reading_transition_words&quot;]">需要方法提示</button><button type="button" class="step-feedback secondary" data-feedback-action="need_timed_practice" data-step-id="avoid-extreme" data-concept-ids="[&quot;english_reading_inference&quot;, &quot;english_reading_attitude_words&quot;, &quot;english_reading_transition_words&quot;]">限时训练</button><button type="button" class="step-feedback secondary" data-feedback-action="need_error_review" data-step-id="avoid-extreme" data-concept-ids="[&quot;english_reading_inference&quot;, &quot;english_reading_attitude_words&quot;, &quot;english_reading_transition_words&quot;]">加入错题本</button></div></section><section class="lesson-section kind-example" id="example"><p class="section-kind">example</p><h2>示例</h2><span class="method-tag" data-method-id="english_loop_review" title="英语依赖重复，回到原题重做是防止遗忘、固化速度的最佳方式。">方法：循环复习 + 提速训练</span><p>原文：The new policy may sound appealing. However, its long-term effects remain doubtful.</p><p>分析：However 转折后出现 doubtful，说明作者对新政策持怀疑态度。</p><div class="step-feedback-row"><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="example" data-concept-ids="[&quot;english_reading_inference&quot;, &quot;english_reading_attitude_words&quot;, &quot;english_reading_transition_words&quot;]">这一步没看懂</button><button type="button" class="step-feedback secondary" data-feedback-action="need_method_hint" data-step-id="example" data-concept-ids="[&quot;english_reading_inference&quot;, &quot;english_reading_attitude_words&quot;, &quot;english_reading_transition_words&quot;]">需要方法提示</button><button type="button" class="step-feedback secondary" data-feedback-action="need_timed_practice" data-step-id="example" data-concept-ids="[&quot;english_reading_inference&quot;, &quot;english_reading_attitude_words&quot;, &quot;english_reading_transition_words&quot;]">限时训练</button><button type="button" class="step-feedback secondary" data-feedback-action="need_error_review" data-step-id="example" data-concept-ids="[&quot;english_reading_inference&quot;, &quot;english_reading_attitude_words&quot;, &quot;english_reading_transition_words&quot;]">加入错题本</button></div></section><section class="lesson-section kind-answer" id="final-answer"><p class="section-kind">answer</p><h2>解题步骤</h2><p class="answer-value">1. 定位作者评价该话题的句子；2. 标记情感/转折词；3. 排除无依据和极端选项；4. 选择最贴合原文的态度词。</p><p>态度题答案必须来自原文表述，不能凭主观臆断。</p><div class="step-feedback-row"><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="final-answer" data-concept-ids="[&quot;english_reading_inference&quot;, &quot;english_reading_attitude_words&quot;, &quot;english_reading_transition_words&quot;]">这一步没看懂</button><button type="button" class="step-feedback secondary" data-feedback-action="need_method_hint" data-step-id="final-answer" data-concept-ids="[&quot;english_reading_inference&quot;, &quot;english_reading_attitude_words&quot;, &quot;english_reading_transition_words&quot;]">需要方法提示</button><button type="button" class="step-feedback secondary" data-feedback-action="need_timed_practice" data-step-id="final-answer" data-concept-ids="[&quot;english_reading_inference&quot;, &quot;english_reading_attitude_words&quot;, &quot;english_reading_transition_words&quot;]">限时训练</button><button type="button" class="step-feedback secondary" data-feedback-action="need_error_review" data-step-id="final-answer" data-concept-ids="[&quot;english_reading_inference&quot;, &quot;english_reading_attitude_words&quot;, &quot;english_reading_transition_words&quot;]">加入错题本</button></div></section><section class="self-check" data-check-id="check-q1" data-correct-index="1"><h2>30 秒自检</h2><p>原文：The plan is ambitious; nevertheless, few experts believe it will succeed. 作者态度是？</p><div class="self-check-choices"><button type="button" data-self-check-index="0">Strongly supportive</button><button type="button" data-self-check-index="1">Skeptical</button><button type="button" data-self-check-index="2">Completely indifferent</button></div><p class="self-check-result" aria-live="polite"></p></section></article></main>
       <aside class="lesson-rail" aria-label="学习路线"><ol class="rail-steps"><li>术语</li><li>识别</li><li>推理</li><li>辨析</li><li>自检</li></ol></aside>
     </div>
     <div id="suggested-next-task" class="suggested-task" hidden aria-live="polite"></div>
@@ -513,7 +540,7 @@ button:focus-visible {
     </div>
     <div id="feedback-message" class="sr-status" aria-live="polite"></div>
   </div>
-  <script id="lesson-data" type="application/json">{"schemaVersion": 1, "lessonId": "english-reading-comprehension-2026-07-15-q1", "subject": "english", "title": "英语阅读理解 · 第 1 问：推断作者态度", "questions": [{"id": "q1", "title": "推断作者态度", "objective": "通过识别观点词、转折词和情感色彩词，推断作者对某一话题的态度。", "bookReference": "高三英语阅读理解专项：观点态度题", "concepts": [{"id": "english_reading_inference", "name": "推理判断", "confidence": "high"}, {"id": "english_reading_attitude_words", "name": "观点态度词", "confidence": "high"}, {"id": "english_reading_transition_words", "name": "转折连词", "confidence": "medium"}], "sections": [{"id": "what-is-asked", "kind": "reasoning", "title": "这一问在问什么", "paragraphs": ["题目常见问法：What is the author's attitude toward ...?", "需要从字里行间判断作者是支持、反对、怀疑、客观还是担忧。"]}, {"id": "signal-words", "kind": "rule", "title": "三类信号词", "paragraphs": ["情感形容词：wonderful, disappointing, alarming, remarkable 等。", "转折连词：but, however, yet, unfortunately 等，常提示真实态度。", "程度副词：merely, barely, extremely, undoubtedly 等，加强或削弱语气。"]}, {"id": "avoid-extreme", "kind": "rule", "title": "避免过度推断", "paragraphs": ["作者态度题通常不会选带有强烈贬义或极端情绪的选项，除非原文有明确证据。", "客观中立（objective/neutral）是常见正确选项，尤其在说明文中。"]}, {"id": "example", "kind": "example", "title": "示例", "paragraphs": ["原文：The new policy may sound appealing. However, its long-term effects remain doubtful.", "分析：However 转折后出现 doubtful，说明作者对新政策持怀疑态度。"]}, {"id": "final-answer", "kind": "answer", "title": "解题步骤", "answer": "1. 定位作者评价该话题的句子；2. 标记情感/转折词；3. 排除无依据和极端选项；4. 选择最贴合原文的态度词。", "evidence": "态度题答案必须来自原文表述，不能凭主观臆断。"}], "selfCheck": {"id": "check-q1", "prompt": "原文：The plan is ambitious; nevertheless, few experts believe it will succeed. 作者态度是？", "choices": ["Strongly supportive", "Skeptical", "Completely indifferent"], "correctIndex": 1, "explanation": "nevertheless 表示转折，few experts believe it will succeed 表达怀疑，因此作者态度是 skeptical。"}}]}</script>
+  <script id="lesson-data" type="application/json">{"schemaVersion": 1, "lessonId": "english-reading-comprehension-2026-07-15-q1", "subject": "english", "title": "英语阅读理解 · 第 1 问：推断作者态度", "questions": [{"id": "q1", "title": "推断作者态度", "objective": "通过识别观点词、转折词和情感色彩词，推断作者对某一话题的态度。", "bookReference": "高三英语阅读理解专项：观点态度题", "concepts": [{"id": "english_reading_inference", "name": "推理判断", "confidence": "high"}, {"id": "english_reading_attitude_words", "name": "观点态度词", "confidence": "high"}, {"id": "english_reading_transition_words", "name": "转折连词", "confidence": "medium"}], "sections": [{"id": "what-is-asked", "kind": "reasoning", "title": "这一问在问什么", "paragraphs": ["题目常见问法：What is the author's attitude toward ...?", "需要从字里行间判断作者是支持、反对、怀疑、客观还是担忧。"]}, {"id": "signal-words", "kind": "rule", "method": "english_10_days_100", "title": "三类信号词", "paragraphs": ["情感形容词：wonderful, disappointing, alarming, remarkable 等。", "转折连词：but, however, yet, unfortunately 等，常提示真实态度。", "程度副词：merely, barely, extremely, undoubtedly 等，加强或削弱语气。"]}, {"id": "avoid-extreme", "kind": "rule", "title": "避免过度推断", "paragraphs": ["作者态度题通常不会选带有强烈贬义或极端情绪的选项，除非原文有明确证据。", "客观中立（objective/neutral）是常见正确选项，尤其在说明文中。"]}, {"id": "example", "kind": "example", "method": "english_loop_review", "title": "示例", "paragraphs": ["原文：The new policy may sound appealing. However, its long-term effects remain doubtful.", "分析：However 转折后出现 doubtful，说明作者对新政策持怀疑态度。"]}, {"id": "final-answer", "kind": "answer", "title": "解题步骤", "answer": "1. 定位作者评价该话题的句子；2. 标记情感/转折词；3. 排除无依据和极端选项；4. 选择最贴合原文的态度词。", "evidence": "态度题答案必须来自原文表述，不能凭主观臆断。"}], "selfCheck": {"id": "check-q1", "prompt": "原文：The plan is ambitious; nevertheless, few experts believe it will succeed. 作者态度是？", "choices": ["Strongly supportive", "Skeptical", "Completely indifferent"], "correctIndex": 1, "explanation": "nevertheless 表示转折，few experts believe it will succeed 表达怀疑，因此作者态度是 skeptical。"}}]}</script>
   <script type="module">export const FEEDBACK_QUEUE_KEY = 'study_feedback_queue_v1';
 
 const ALLOWED_ACTIONS = new Set([
@@ -522,6 +549,9 @@ const ALLOWED_ACTIONS = new Set([
   'understood',
   'self_check_passed',
   'self_check_failed',
+  'need_method_hint',
+  'need_timed_practice',
+  'need_error_review',
 ]);
 
 export function createFeedbackEvent({
@@ -625,7 +655,10 @@ function renderSuggestedTask(documentRef, task) {
     return;
   }
   container.hidden = false;
-  container.innerHTML = `<span class="suggested-label">建议下一步</span><span class="suggested-body">${task.priority} · ${task.concept_name}：${task.action} — ${task.deliverable}</span>`;
+  const methodLine = task.method && task.method_tip
+    ? `（建议方法：${task.method_tip}）`
+    : '';
+  container.innerHTML = `<span class="suggested-label">建议下一步</span><span class="suggested-body">${task.priority} · ${task.concept_name}：${task.action} — ${task.deliverable} ${methodLine}</span>`;
 }
 
 export function buildFeedbackPrompt(event, lesson) {
@@ -635,6 +668,12 @@ export function buildFeedbackPrompt(event, lesson) {
       ? '需要一个更简单的例题'
       : event.action === 'understood'
       ? '理解了，但希望再确认一下'
+      : event.action === 'need_method_hint'
+      ? '需要方法提示：这一步该用什么方法思考'
+      : event.action === 'need_timed_practice'
+      ? '需要限时训练：想练速度和节奏'
+      : event.action === 'need_error_review'
+      ? '需要错题重做：这道题要进入错题本'
       : '这一步没看懂';
   return `${lesson.title}，${question?.title ?? event.question_id}，步骤 ${event.step_id}：${actionText}。请从更基础的定义重新解释。`;
 }

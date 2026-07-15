@@ -197,6 +197,19 @@ body {
   letter-spacing: 0.5px;
 }
 
+.method-tag {
+  display: inline-block;
+  margin: 0 0 12px 8px;
+  padding: 2px 10px;
+  border: 1px solid var(--focus);
+  border-radius: var(--radius);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--focus);
+  background: rgba(27, 54, 93, 0.06);
+  cursor: help;
+}
+
 .lesson-section h2 {
   margin: 0 0 16px;
   font: 21px/1.4 var(--font-serif);
@@ -362,8 +375,14 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
-.step-feedback {
+.step-feedback-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-top: 16px;
+}
+
+.step-feedback {
   font-size: 14px;
   color: var(--text-muted);
   background: transparent;
@@ -372,6 +391,14 @@ button:focus-visible {
 
 .step-feedback:hover {
   background: var(--surface-muted);
+  border-style: solid;
+}
+
+.step-feedback.secondary {
+  font-size: 13px;
+  padding: 6px 12px;
+  min-height: 36px;
+  color: var(--text-secondary);
   border-style: solid;
 }
 
@@ -501,7 +528,7 @@ button:focus-visible {
     </header>
     <nav class="question-nav" aria-label="小问导航"><button type="button" data-question-target="q1">概括段落主要内容</button></nav>
     <div class="lesson-layout">
-      <main id="lesson-main" tabindex="-1"><article class="question" data-question-id="q1"><p class="objective">运用“谁 + 做什么 + 怎么样”的方法，准确概括记叙文段落的主要内容。</p><div class="book-reference"><strong>对照纸质题：</strong>高三现代文阅读专项训练：记叙文概括题</div><section class="lesson-section kind-reasoning" id="what-is-asked"><p class="section-kind">reasoning</p><h2>这一问在问什么</h2><p>题目要求用简洁的语言概括指定段落的主要内容。</p><p>这类题通常出现在记叙文阅读中，答案要包含人物、事件、结果等要素。</p><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="what-is-asked" data-concept-ids="[&quot;chinese_reading_main_idea&quot;, &quot;chinese_reading_key_details&quot;, &quot;chinese_reading_text_structure&quot;]">这一步没看懂</button></section><section class="lesson-section kind-rule" id="method"><p class="section-kind">rule</p><h2>概括方法：谁 + 做什么 + 怎么样</h2><p>谁：找出段落的主要人物或对象。</p><p>做什么：概括主要行为或事件。</p><p>怎么样：补充结果、状态或作者态度。</p><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="method" data-concept-ids="[&quot;chinese_reading_main_idea&quot;, &quot;chinese_reading_key_details&quot;, &quot;chinese_reading_text_structure&quot;]">这一步没看懂</button></section><section class="lesson-section kind-rule" id="avoid-mistakes"><p class="section-kind">rule</p><h2>常见错误</h2><p>过于笼统：只写“写了某件事”，缺少具体内容。</p><p>过于详细：把细节都抄下来，没有提炼。</p><p>遗漏要素：缺少人物、结果或情感倾向。</p><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="avoid-mistakes" data-concept-ids="[&quot;chinese_reading_main_idea&quot;, &quot;chinese_reading_key_details&quot;, &quot;chinese_reading_text_structure&quot;]">这一步没看懂</button></section><section class="lesson-section kind-example" id="example"><p class="section-kind">example</p><h2>示例</h2><p>原文：母亲在灯下为我缝补校服，针线细密，眼里满是慈爱。</p><p>概括：母亲在灯下细心地为“我”缝补校服，表现出对“我”的关爱。</p><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="example" data-concept-ids="[&quot;chinese_reading_main_idea&quot;, &quot;chinese_reading_key_details&quot;, &quot;chinese_reading_text_structure&quot;]">这一步没看懂</button></section><section class="lesson-section kind-answer" id="final-answer"><p class="section-kind">answer</p><h2>答题格式</h2><p class="answer-value">（主要人物）+（核心行为）+（结果/状态/情感）。</p><p>概括题需要在保留核心信息的同时删去次要细节。</p><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="final-answer" data-concept-ids="[&quot;chinese_reading_main_idea&quot;, &quot;chinese_reading_key_details&quot;, &quot;chinese_reading_text_structure&quot;]">这一步没看懂</button></section><section class="self-check" data-check-id="check-q1" data-correct-index="1"><h2>30 秒自检</h2><p>概括段落内容时，以下哪一项最不重要？</p><div class="self-check-choices"><button type="button" data-self-check-index="0">段落中的主要人物</button><button type="button" data-self-check-index="1">段落中人物的对话细节</button><button type="button" data-self-check-index="2">段落表达的结果或情感</button></div><p class="self-check-result" aria-live="polite"></p></section></article></main>
+      <main id="lesson-main" tabindex="-1"><article class="question" data-question-id="q1"><p class="objective">运用“谁 + 做什么 + 怎么样”的方法，准确概括记叙文段落的主要内容。</p><div class="book-reference"><strong>对照纸质题：</strong>高三现代文阅读专项训练：记叙文概括题</div><section class="lesson-section kind-reasoning" id="what-is-asked"><p class="section-kind">reasoning</p><h2>这一问在问什么</h2><p>题目要求用简洁的语言概括指定段落的主要内容。</p><p>这类题通常出现在记叙文阅读中，答案要包含人物、事件、结果等要素。</p><div class="step-feedback-row"><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="what-is-asked" data-concept-ids="[&quot;chinese_reading_main_idea&quot;, &quot;chinese_reading_key_details&quot;, &quot;chinese_reading_text_structure&quot;]">这一步没看懂</button><button type="button" class="step-feedback secondary" data-feedback-action="need_method_hint" data-step-id="what-is-asked" data-concept-ids="[&quot;chinese_reading_main_idea&quot;, &quot;chinese_reading_key_details&quot;, &quot;chinese_reading_text_structure&quot;]">需要方法提示</button><button type="button" class="step-feedback secondary" data-feedback-action="need_timed_practice" data-step-id="what-is-asked" data-concept-ids="[&quot;chinese_reading_main_idea&quot;, &quot;chinese_reading_key_details&quot;, &quot;chinese_reading_text_structure&quot;]">限时训练</button><button type="button" class="step-feedback secondary" data-feedback-action="need_error_review" data-step-id="what-is-asked" data-concept-ids="[&quot;chinese_reading_main_idea&quot;, &quot;chinese_reading_key_details&quot;, &quot;chinese_reading_text_structure&quot;]">加入错题本</button></div></section><section class="lesson-section kind-rule" id="method"><p class="section-kind">rule</p><h2>概括方法：谁 + 做什么 + 怎么样</h2><span class="method-tag" data-method-id="chinese_high_dim" title="语文主观题要同时满足“出题人想让你答什么”和“阅卷人想看到什么”。">方法：高维视角：出题人 + 阅卷人双重视角</span><p>谁：找出段落的主要人物或对象。</p><p>做什么：概括主要行为或事件。</p><p>怎么样：补充结果、状态或作者态度。</p><div class="step-feedback-row"><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="method" data-concept-ids="[&quot;chinese_reading_main_idea&quot;, &quot;chinese_reading_key_details&quot;, &quot;chinese_reading_text_structure&quot;]">这一步没看懂</button><button type="button" class="step-feedback secondary" data-feedback-action="need_method_hint" data-step-id="method" data-concept-ids="[&quot;chinese_reading_main_idea&quot;, &quot;chinese_reading_key_details&quot;, &quot;chinese_reading_text_structure&quot;]">需要方法提示</button><button type="button" class="step-feedback secondary" data-feedback-action="need_timed_practice" data-step-id="method" data-concept-ids="[&quot;chinese_reading_main_idea&quot;, &quot;chinese_reading_key_details&quot;, &quot;chinese_reading_text_structure&quot;]">限时训练</button><button type="button" class="step-feedback secondary" data-feedback-action="need_error_review" data-step-id="method" data-concept-ids="[&quot;chinese_reading_main_idea&quot;, &quot;chinese_reading_key_details&quot;, &quot;chinese_reading_text_structure&quot;]">加入错题本</button></div></section><section class="lesson-section kind-rule" id="avoid-mistakes"><p class="section-kind">rule</p><h2>常见错误</h2><p>过于笼统：只写“写了某件事”，缺少具体内容。</p><p>过于详细：把细节都抄下来，没有提炼。</p><p>遗漏要素：缺少人物、结果或情感倾向。</p><div class="step-feedback-row"><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="avoid-mistakes" data-concept-ids="[&quot;chinese_reading_main_idea&quot;, &quot;chinese_reading_key_details&quot;, &quot;chinese_reading_text_structure&quot;]">这一步没看懂</button><button type="button" class="step-feedback secondary" data-feedback-action="need_method_hint" data-step-id="avoid-mistakes" data-concept-ids="[&quot;chinese_reading_main_idea&quot;, &quot;chinese_reading_key_details&quot;, &quot;chinese_reading_text_structure&quot;]">需要方法提示</button><button type="button" class="step-feedback secondary" data-feedback-action="need_timed_practice" data-step-id="avoid-mistakes" data-concept-ids="[&quot;chinese_reading_main_idea&quot;, &quot;chinese_reading_key_details&quot;, &quot;chinese_reading_text_structure&quot;]">限时训练</button><button type="button" class="step-feedback secondary" data-feedback-action="need_error_review" data-step-id="avoid-mistakes" data-concept-ids="[&quot;chinese_reading_main_idea&quot;, &quot;chinese_reading_key_details&quot;, &quot;chinese_reading_text_structure&quot;]">加入错题本</button></div></section><section class="lesson-section kind-example" id="example"><p class="section-kind">example</p><h2>示例</h2><span class="method-tag" data-method-id="chinese_text_function" title="三类现代文是三种功能性文章，要证明你获得了相应能力。">方法：按功能定位文本</span><p>原文：母亲在灯下为我缝补校服，针线细密，眼里满是慈爱。</p><p>概括：母亲在灯下细心地为“我”缝补校服，表现出对“我”的关爱。</p><div class="step-feedback-row"><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="example" data-concept-ids="[&quot;chinese_reading_main_idea&quot;, &quot;chinese_reading_key_details&quot;, &quot;chinese_reading_text_structure&quot;]">这一步没看懂</button><button type="button" class="step-feedback secondary" data-feedback-action="need_method_hint" data-step-id="example" data-concept-ids="[&quot;chinese_reading_main_idea&quot;, &quot;chinese_reading_key_details&quot;, &quot;chinese_reading_text_structure&quot;]">需要方法提示</button><button type="button" class="step-feedback secondary" data-feedback-action="need_timed_practice" data-step-id="example" data-concept-ids="[&quot;chinese_reading_main_idea&quot;, &quot;chinese_reading_key_details&quot;, &quot;chinese_reading_text_structure&quot;]">限时训练</button><button type="button" class="step-feedback secondary" data-feedback-action="need_error_review" data-step-id="example" data-concept-ids="[&quot;chinese_reading_main_idea&quot;, &quot;chinese_reading_key_details&quot;, &quot;chinese_reading_text_structure&quot;]">加入错题本</button></div></section><section class="lesson-section kind-answer" id="final-answer"><p class="section-kind">answer</p><h2>答题格式</h2><p class="answer-value">（主要人物）+（核心行为）+（结果/状态/情感）。</p><p>概括题需要在保留核心信息的同时删去次要细节。</p><div class="step-feedback-row"><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="final-answer" data-concept-ids="[&quot;chinese_reading_main_idea&quot;, &quot;chinese_reading_key_details&quot;, &quot;chinese_reading_text_structure&quot;]">这一步没看懂</button><button type="button" class="step-feedback secondary" data-feedback-action="need_method_hint" data-step-id="final-answer" data-concept-ids="[&quot;chinese_reading_main_idea&quot;, &quot;chinese_reading_key_details&quot;, &quot;chinese_reading_text_structure&quot;]">需要方法提示</button><button type="button" class="step-feedback secondary" data-feedback-action="need_timed_practice" data-step-id="final-answer" data-concept-ids="[&quot;chinese_reading_main_idea&quot;, &quot;chinese_reading_key_details&quot;, &quot;chinese_reading_text_structure&quot;]">限时训练</button><button type="button" class="step-feedback secondary" data-feedback-action="need_error_review" data-step-id="final-answer" data-concept-ids="[&quot;chinese_reading_main_idea&quot;, &quot;chinese_reading_key_details&quot;, &quot;chinese_reading_text_structure&quot;]">加入错题本</button></div></section><section class="self-check" data-check-id="check-q1" data-correct-index="1"><h2>30 秒自检</h2><p>概括段落内容时，以下哪一项最不重要？</p><div class="self-check-choices"><button type="button" data-self-check-index="0">段落中的主要人物</button><button type="button" data-self-check-index="1">段落中人物的对话细节</button><button type="button" data-self-check-index="2">段落表达的结果或情感</button></div><p class="self-check-result" aria-live="polite"></p></section></article></main>
       <aside class="lesson-rail" aria-label="学习路线"><ol class="rail-steps"><li>术语</li><li>识别</li><li>推理</li><li>辨析</li><li>自检</li></ol></aside>
     </div>
     <div id="suggested-next-task" class="suggested-task" hidden aria-live="polite"></div>
@@ -513,7 +540,7 @@ button:focus-visible {
     </div>
     <div id="feedback-message" class="sr-status" aria-live="polite"></div>
   </div>
-  <script id="lesson-data" type="application/json">{"schemaVersion": 1, "lessonId": "chinese-reading-comprehension-2026-07-15-q1", "subject": "chinese", "title": "现代文阅读 · 第 1 问：概括段落主要内容", "questions": [{"id": "q1", "title": "概括段落主要内容", "objective": "运用“谁 + 做什么 + 怎么样”的方法，准确概括记叙文段落的主要内容。", "bookReference": "高三现代文阅读专项训练：记叙文概括题", "concepts": [{"id": "chinese_reading_main_idea", "name": "概括主要内容", "confidence": "high"}, {"id": "chinese_reading_key_details", "name": "提取关键信息", "confidence": "high"}, {"id": "chinese_reading_text_structure", "name": "记叙文结构", "confidence": "medium"}], "sections": [{"id": "what-is-asked", "kind": "reasoning", "title": "这一问在问什么", "paragraphs": ["题目要求用简洁的语言概括指定段落的主要内容。", "这类题通常出现在记叙文阅读中，答案要包含人物、事件、结果等要素。"]}, {"id": "method", "kind": "rule", "title": "概括方法：谁 + 做什么 + 怎么样", "paragraphs": ["谁：找出段落的主要人物或对象。", "做什么：概括主要行为或事件。", "怎么样：补充结果、状态或作者态度。"]}, {"id": "avoid-mistakes", "kind": "rule", "title": "常见错误", "paragraphs": ["过于笼统：只写“写了某件事”，缺少具体内容。", "过于详细：把细节都抄下来，没有提炼。", "遗漏要素：缺少人物、结果或情感倾向。"]}, {"id": "example", "kind": "example", "title": "示例", "paragraphs": ["原文：母亲在灯下为我缝补校服，针线细密，眼里满是慈爱。", "概括：母亲在灯下细心地为“我”缝补校服，表现出对“我”的关爱。"]}, {"id": "final-answer", "kind": "answer", "title": "答题格式", "answer": "（主要人物）+（核心行为）+（结果/状态/情感）。", "evidence": "概括题需要在保留核心信息的同时删去次要细节。"}], "selfCheck": {"id": "check-q1", "prompt": "概括段落内容时，以下哪一项最不重要？", "choices": ["段落中的主要人物", "段落中人物的对话细节", "段落表达的结果或情感"], "correctIndex": 1, "explanation": "概括应保留人物、事件、结果等核心要素，具体的对话细节通常可以省略。"}}]}</script>
+  <script id="lesson-data" type="application/json">{"schemaVersion": 1, "lessonId": "chinese-reading-comprehension-2026-07-15-q1", "subject": "chinese", "title": "现代文阅读 · 第 1 问：概括段落主要内容", "questions": [{"id": "q1", "title": "概括段落主要内容", "objective": "运用“谁 + 做什么 + 怎么样”的方法，准确概括记叙文段落的主要内容。", "bookReference": "高三现代文阅读专项训练：记叙文概括题", "concepts": [{"id": "chinese_reading_main_idea", "name": "概括主要内容", "confidence": "high"}, {"id": "chinese_reading_key_details", "name": "提取关键信息", "confidence": "high"}, {"id": "chinese_reading_text_structure", "name": "记叙文结构", "confidence": "medium"}], "sections": [{"id": "what-is-asked", "kind": "reasoning", "title": "这一问在问什么", "paragraphs": ["题目要求用简洁的语言概括指定段落的主要内容。", "这类题通常出现在记叙文阅读中，答案要包含人物、事件、结果等要素。"]}, {"id": "method", "kind": "rule", "method": "chinese_high_dim", "title": "概括方法：谁 + 做什么 + 怎么样", "paragraphs": ["谁：找出段落的主要人物或对象。", "做什么：概括主要行为或事件。", "怎么样：补充结果、状态或作者态度。"]}, {"id": "avoid-mistakes", "kind": "rule", "title": "常见错误", "paragraphs": ["过于笼统：只写“写了某件事”，缺少具体内容。", "过于详细：把细节都抄下来，没有提炼。", "遗漏要素：缺少人物、结果或情感倾向。"]}, {"id": "example", "kind": "example", "method": "chinese_text_function", "title": "示例", "paragraphs": ["原文：母亲在灯下为我缝补校服，针线细密，眼里满是慈爱。", "概括：母亲在灯下细心地为“我”缝补校服，表现出对“我”的关爱。"]}, {"id": "final-answer", "kind": "answer", "title": "答题格式", "answer": "（主要人物）+（核心行为）+（结果/状态/情感）。", "evidence": "概括题需要在保留核心信息的同时删去次要细节。"}], "selfCheck": {"id": "check-q1", "prompt": "概括段落内容时，以下哪一项最不重要？", "choices": ["段落中的主要人物", "段落中人物的对话细节", "段落表达的结果或情感"], "correctIndex": 1, "explanation": "概括应保留人物、事件、结果等核心要素，具体的对话细节通常可以省略。"}}]}</script>
   <script type="module">export const FEEDBACK_QUEUE_KEY = 'study_feedback_queue_v1';
 
 const ALLOWED_ACTIONS = new Set([
@@ -522,6 +549,9 @@ const ALLOWED_ACTIONS = new Set([
   'understood',
   'self_check_passed',
   'self_check_failed',
+  'need_method_hint',
+  'need_timed_practice',
+  'need_error_review',
 ]);
 
 export function createFeedbackEvent({
@@ -625,7 +655,10 @@ function renderSuggestedTask(documentRef, task) {
     return;
   }
   container.hidden = false;
-  container.innerHTML = `<span class="suggested-label">建议下一步</span><span class="suggested-body">${task.priority} · ${task.concept_name}：${task.action} — ${task.deliverable}</span>`;
+  const methodLine = task.method && task.method_tip
+    ? `（建议方法：${task.method_tip}）`
+    : '';
+  container.innerHTML = `<span class="suggested-label">建议下一步</span><span class="suggested-body">${task.priority} · ${task.concept_name}：${task.action} — ${task.deliverable} ${methodLine}</span>`;
 }
 
 export function buildFeedbackPrompt(event, lesson) {
@@ -635,6 +668,12 @@ export function buildFeedbackPrompt(event, lesson) {
       ? '需要一个更简单的例题'
       : event.action === 'understood'
       ? '理解了，但希望再确认一下'
+      : event.action === 'need_method_hint'
+      ? '需要方法提示：这一步该用什么方法思考'
+      : event.action === 'need_timed_practice'
+      ? '需要限时训练：想练速度和节奏'
+      : event.action === 'need_error_review'
+      ? '需要错题重做：这道题要进入错题本'
       : '这一步没看懂';
   return `${lesson.title}，${question?.title ?? event.question_id}，步骤 ${event.step_id}：${actionText}。请从更基础的定义重新解释。`;
 }

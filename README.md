@@ -73,6 +73,20 @@ python src/lesson_board_cli.py build examples/english-reading-comprehension-q1.l
 python src/lesson_board_cli.py build examples/politics-economic-system-q1.lesson.json --output examples/politics-economic-system-q1.html
 ```
 
+## 学习方法库
+
+`data/study-methods.json` 维护从《高三突围》提炼的学习方法论，planner 会根据学科、优先级和反馈动作自动推荐方法：
+
+| 场景 | 推荐方法示例 |
+|---|---|
+| P0 阻塞（没看懂） | 逆向重构法、高维视角 |
+| P0 阻塞（自检失败） | 三色笔刷题法、复印卡片法 |
+| P1 先修 | 头脑风暴构建知识网络、翻译转化思维 |
+| P2 继续学习 | 秒表刷题法、循环复习、10 天 100 篇 |
+| 需要方法提示 | 数学五步做题思路、英语以句子为导向学语法 |
+
+在 lesson JSON 的 `section` 或 `question` 中可手动指定 `method` 字段，例如 `"method": "math_five_step"`。未指定时按学科和状态自动 fallback。
+
 ## 示例数据
 
 如果没有真实反馈，可以用示例数据验证流程：
