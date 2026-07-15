@@ -19,6 +19,7 @@
         {
           "id": "what-is-asked",
           "kind": "reasoning",
+          "method": "reverse_reconstruction",
           "title": "这一问在问什么",
           "paragraphs": [
             "第 1 问有两个空：",
@@ -43,6 +44,7 @@
         {
           "id": "identify-carbonyl",
           "kind": "reasoning",
+          "method": "two_x_rule",
           "title": "识别 H 中的含氧官能团",
           "paragraphs": [
             "对照纸质题中的结构 H：它是一个六元环，环上有两处含氧基团，每一处都是 C=O。",
@@ -66,6 +68,7 @@
         {
           "id": "d-to-e-changes",
           "kind": "comparison",
+          "method": "reverse_reconstruction",
           "title": "比较 D 与 E 的结构变化",
           "before": {"title": "D 的结构", "text": "含有 —OH（羟基），是一个饱和醇。结构可简写为 (CH₃)₃C—OH。"},
           "after": {"title": "E 的结构", "text": "没有了 —OH，却出现了 C=C 双键。结构可简写为 (CH₃)₂C=CH₂。"}
@@ -83,6 +86,7 @@
         {
           "id": "eliminate-options",
           "kind": "elimination",
+          "method": "math_brainstorm_network",
           "title": "逐项排除其他反应类型",
           "rows": [
             {"option": "A. 取代反应", "feature": "有机物中的某个原子或原子团被其他原子或原子团替换", "verdict": "错误。D→E 不是替换，而是脱去 H₂O 形成双键。", "correct": false},
@@ -94,6 +98,7 @@
         {
           "id": "final-answer",
           "kind": "answer",
+          "method": "copy_card_error_book",
           "title": "第二空答案",
           "answer": "C．消去反应",
           "evidence": "D 在 Al₂O₃/△ 条件下脱去一分子水，由饱和醇生成含 C=C 的烯烃。"

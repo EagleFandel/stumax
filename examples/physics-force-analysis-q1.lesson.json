@@ -18,6 +18,7 @@
         {
           "id": "what-is-asked",
           "kind": "reasoning",
+          "method": "reverse_reconstruction",
           "title": "这一问在问什么",
           "paragraphs": [
             "一个物体静止在粗糙斜面上，要求：",
@@ -28,6 +29,7 @@
         {
           "id": "definition-force",
           "kind": "definition",
+          "method": "math_brainstorm_network",
           "title": "力的基本概念",
           "paragraphs": [
             "力是物体对物体的作用。分析受力时，只考虑研究对象受到的力，不考虑它施加给其他物体的力。"
@@ -56,6 +58,7 @@
         {
           "id": "friction",
           "kind": "rule",
+          "method": "two_x_rule",
           "title": "静摩擦力 f",
           "paragraphs": [
             "施力物体：斜面。",
@@ -66,6 +69,7 @@
         {
           "id": "equilibrium",
           "kind": "reasoning",
+          "method": "reverse_reconstruction",
           "title": "为什么物体能保持静止",
           "paragraphs": [
             "物体静止，说明合力为零。",
@@ -75,6 +79,7 @@
         {
           "id": "final-answer",
           "kind": "answer",
+          "method": "copy_card_error_book",
           "title": "受力分析结果",
           "answer": "物体受 3 个力：重力（竖直向下）、支持力（垂直斜面向上）、静摩擦力（沿斜面向上）。",
           "evidence": "静止物体合力为零；有下滑趋势，所以存在沿斜面向上的静摩擦力。"

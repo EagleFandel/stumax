@@ -197,6 +197,19 @@ body {
   letter-spacing: 0.5px;
 }
 
+.method-tag {
+  display: inline-block;
+  margin: 0 0 12px 8px;
+  padding: 2px 10px;
+  border: 1px solid var(--focus);
+  border-radius: var(--radius);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--focus);
+  background: rgba(27, 54, 93, 0.06);
+  cursor: help;
+}
+
 .lesson-section h2 {
   margin: 0 0 16px;
   font: 21px/1.4 var(--font-serif);
@@ -362,8 +375,14 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
-.step-feedback {
+.step-feedback-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-top: 16px;
+}
+
+.step-feedback {
   font-size: 14px;
   color: var(--text-muted);
   background: transparent;
@@ -372,6 +391,14 @@ button:focus-visible {
 
 .step-feedback:hover {
   background: var(--surface-muted);
+  border-style: solid;
+}
+
+.step-feedback.secondary {
+  font-size: 13px;
+  padding: 6px 12px;
+  min-height: 36px;
+  color: var(--text-secondary);
   border-style: solid;
 }
 
@@ -501,7 +528,7 @@ button:focus-visible {
     </header>
     <nav class="question-nav" aria-label="小问导航"><button type="button" data-question-target="q1">动植物细胞结构比较</button></nav>
     <div class="lesson-layout">
-      <main id="lesson-main" tabindex="-1"><article class="question" data-question-id="q1"><p class="objective">说出植物细胞和动物细胞共有的结构，以及植物细胞特有的结构。</p><div class="book-reference"><strong>对照纸质题：</strong>人教版七年级上册 §2.1 细胞是生命活动的基本单位</div><section class="lesson-section kind-reasoning" id="what-is-asked"><p class="section-kind">reasoning</p><h2>这一问在问什么</h2><p>题目给出植物细胞和动物细胞的模式图，要求：</p><p>1. 标出细胞各结构的名称；</p><p>2. 判断哪些是植物细胞特有的结构。</p><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="what-is-asked" data-concept-ids="[&quot;biology_7a_rjb_cpt11&quot;, &quot;biology_7a_rjb_cpt46&quot;, &quot;biology_7a_rjb_cpt47&quot;]">这一步没看懂</button></section><section class="lesson-section kind-definition" id="definition-cell"><p class="section-kind">definition</p><h2>细胞是生命活动的基本单位</h2><p>除病毒外，生物体都是由细胞构成的。细胞是生物体结构和功能的基本单位。</p><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="definition-cell" data-concept-ids="[&quot;biology_7a_rjb_cpt11&quot;, &quot;biology_7a_rjb_cpt46&quot;, &quot;biology_7a_rjb_cpt47&quot;]">这一步没看懂</button></section><section class="lesson-section kind-rule" id="common-structures"><p class="section-kind">rule</p><h2>动植物细胞共有的结构</h2><p>细胞膜：控制物质进出。</p><p>细胞质：进行许多生命活动。</p><p>细胞核：含有遗传物质，控制细胞生命活动。</p><p>线粒体：呼吸作用的主要场所。</p><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="common-structures" data-concept-ids="[&quot;biology_7a_rjb_cpt11&quot;, &quot;biology_7a_rjb_cpt46&quot;, &quot;biology_7a_rjb_cpt47&quot;]">这一步没看懂</button></section><section class="lesson-section kind-rule" id="plant-only"><p class="section-kind">rule</p><h2>植物细胞特有的结构</h2><p>细胞壁：位于细胞膜外，起保护和支持作用。</p><p>叶绿体：光合作用场所。</p><p>液泡：成熟植物细胞中有大液泡，储存营养物质。</p><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="plant-only" data-concept-ids="[&quot;biology_7a_rjb_cpt11&quot;, &quot;biology_7a_rjb_cpt46&quot;, &quot;biology_7a_rjb_cpt47&quot;]">这一步没看懂</button></section><section class="lesson-section kind-comparison" id="comparison"><p class="section-kind">comparison</p><h2>动植物细胞对比</h2><div class="comparison"><div><strong>动物细胞</strong><p>有细胞膜、细胞质、细胞核、线粒体；无细胞壁、叶绿体、大液泡。</p></div><span aria-hidden="true">→</span><div><strong>植物细胞</strong><p>有细胞膜、细胞质、细胞核、线粒体，还有细胞壁、叶绿体、大液泡。</p></div></div><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="comparison" data-concept-ids="[&quot;biology_7a_rjb_cpt11&quot;, &quot;biology_7a_rjb_cpt46&quot;, &quot;biology_7a_rjb_cpt47&quot;]">这一步没看懂</button></section><section class="lesson-section kind-answer" id="final-answer"><p class="section-kind">answer</p><h2>答题要点</h2><p class="answer-value">动植物细胞共有细胞膜、细胞质、细胞核、线粒体；植物细胞特有细胞壁、叶绿体、液泡。</p><p>细胞壁、叶绿体、液泡是植物细胞区别于动物细胞的三个主要结构。</p><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="final-answer" data-concept-ids="[&quot;biology_7a_rjb_cpt11&quot;, &quot;biology_7a_rjb_cpt46&quot;, &quot;biology_7a_rjb_cpt47&quot;]">这一步没看懂</button></section><section class="self-check" data-check-id="check-q1" data-correct-index="1"><h2>30 秒自检</h2><p>观察细胞模式图时，判断它是植物细胞还是动物细胞，最可靠的依据是什么？</p><div class="self-check-choices"><button type="button" data-self-check-index="0">是否有细胞核</button><button type="button" data-self-check-index="1">是否有细胞壁</button><button type="button" data-self-check-index="2">是否有线粒体</button></div><p class="self-check-result" aria-live="polite"></p></section></article></main>
+      <main id="lesson-main" tabindex="-1"><article class="question" data-question-id="q1"><p class="objective">说出植物细胞和动物细胞共有的结构，以及植物细胞特有的结构。</p><div class="book-reference"><strong>对照纸质题：</strong>人教版七年级上册 §2.1 细胞是生命活动的基本单位</div><section class="lesson-section kind-reasoning" id="what-is-asked"><p class="section-kind">reasoning</p><h2>这一问在问什么</h2><span class="method-tag" data-method-id="reverse_reconstruction" title="以题目为图纸，缺什么补什么，是二轮最高效的查漏补缺方式。">方法：逆向重构法</span><p>题目给出植物细胞和动物细胞的模式图，要求：</p><p>1. 标出细胞各结构的名称；</p><p>2. 判断哪些是植物细胞特有的结构。</p><div class="step-feedback-row"><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="what-is-asked" data-concept-ids="[&quot;biology_7a_rjb_cpt11&quot;, &quot;biology_7a_rjb_cpt46&quot;, &quot;biology_7a_rjb_cpt47&quot;]">这一步没看懂</button><button type="button" class="step-feedback secondary" data-feedback-action="need_method_hint" data-step-id="what-is-asked" data-concept-ids="[&quot;biology_7a_rjb_cpt11&quot;, &quot;biology_7a_rjb_cpt46&quot;, &quot;biology_7a_rjb_cpt47&quot;]">需要方法提示</button><button type="button" class="step-feedback secondary" data-feedback-action="need_timed_practice" data-step-id="what-is-asked" data-concept-ids="[&quot;biology_7a_rjb_cpt11&quot;, &quot;biology_7a_rjb_cpt46&quot;, &quot;biology_7a_rjb_cpt47&quot;]">限时训练</button><button type="button" class="step-feedback secondary" data-feedback-action="need_error_review" data-step-id="what-is-asked" data-concept-ids="[&quot;biology_7a_rjb_cpt11&quot;, &quot;biology_7a_rjb_cpt46&quot;, &quot;biology_7a_rjb_cpt47&quot;]">加入错题本</button></div></section><section class="lesson-section kind-definition" id="definition-cell"><p class="section-kind">definition</p><h2>细胞是生命活动的基本单位</h2><p>除病毒外，生物体都是由细胞构成的。细胞是生物体结构和功能的基本单位。</p><div class="step-feedback-row"><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="definition-cell" data-concept-ids="[&quot;biology_7a_rjb_cpt11&quot;, &quot;biology_7a_rjb_cpt46&quot;, &quot;biology_7a_rjb_cpt47&quot;]">这一步没看懂</button><button type="button" class="step-feedback secondary" data-feedback-action="need_method_hint" data-step-id="definition-cell" data-concept-ids="[&quot;biology_7a_rjb_cpt11&quot;, &quot;biology_7a_rjb_cpt46&quot;, &quot;biology_7a_rjb_cpt47&quot;]">需要方法提示</button><button type="button" class="step-feedback secondary" data-feedback-action="need_timed_practice" data-step-id="definition-cell" data-concept-ids="[&quot;biology_7a_rjb_cpt11&quot;, &quot;biology_7a_rjb_cpt46&quot;, &quot;biology_7a_rjb_cpt47&quot;]">限时训练</button><button type="button" class="step-feedback secondary" data-feedback-action="need_error_review" data-step-id="definition-cell" data-concept-ids="[&quot;biology_7a_rjb_cpt11&quot;, &quot;biology_7a_rjb_cpt46&quot;, &quot;biology_7a_rjb_cpt47&quot;]">加入错题本</button></div></section><section class="lesson-section kind-rule" id="common-structures"><p class="section-kind">rule</p><h2>动植物细胞共有的结构</h2><span class="method-tag" data-method-id="math_brainstorm_network" title="打牢基础不能只看，要闭眼回忆、核对、补漏、练例题。">方法：头脑风暴构建知识网络</span><p>细胞膜：控制物质进出。</p><p>细胞质：进行许多生命活动。</p><p>细胞核：含有遗传物质，控制细胞生命活动。</p><p>线粒体：呼吸作用的主要场所。</p><div class="step-feedback-row"><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="common-structures" data-concept-ids="[&quot;biology_7a_rjb_cpt11&quot;, &quot;biology_7a_rjb_cpt46&quot;, &quot;biology_7a_rjb_cpt47&quot;]">这一步没看懂</button><button type="button" class="step-feedback secondary" data-feedback-action="need_method_hint" data-step-id="common-structures" data-concept-ids="[&quot;biology_7a_rjb_cpt11&quot;, &quot;biology_7a_rjb_cpt46&quot;, &quot;biology_7a_rjb_cpt47&quot;]">需要方法提示</button><button type="button" class="step-feedback secondary" data-feedback-action="need_timed_practice" data-step-id="common-structures" data-concept-ids="[&quot;biology_7a_rjb_cpt11&quot;, &quot;biology_7a_rjb_cpt46&quot;, &quot;biology_7a_rjb_cpt47&quot;]">限时训练</button><button type="button" class="step-feedback secondary" data-feedback-action="need_error_review" data-step-id="common-structures" data-concept-ids="[&quot;biology_7a_rjb_cpt11&quot;, &quot;biology_7a_rjb_cpt46&quot;, &quot;biology_7a_rjb_cpt47&quot;]">加入错题本</button></div></section><section class="lesson-section kind-rule" id="plant-only"><p class="section-kind">rule</p><h2>植物细胞特有的结构</h2><span class="method-tag" data-method-id="copy_card_error_book" title="错题本的价值在于反复重做直到形成长期记忆；用复印和裁剪节省时间。">方法：复印卡片法</span><p>细胞壁：位于细胞膜外，起保护和支持作用。</p><p>叶绿体：光合作用场所。</p><p>液泡：成熟植物细胞中有大液泡，储存营养物质。</p><div class="step-feedback-row"><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="plant-only" data-concept-ids="[&quot;biology_7a_rjb_cpt11&quot;, &quot;biology_7a_rjb_cpt46&quot;, &quot;biology_7a_rjb_cpt47&quot;]">这一步没看懂</button><button type="button" class="step-feedback secondary" data-feedback-action="need_method_hint" data-step-id="plant-only" data-concept-ids="[&quot;biology_7a_rjb_cpt11&quot;, &quot;biology_7a_rjb_cpt46&quot;, &quot;biology_7a_rjb_cpt47&quot;]">需要方法提示</button><button type="button" class="step-feedback secondary" data-feedback-action="need_timed_practice" data-step-id="plant-only" data-concept-ids="[&quot;biology_7a_rjb_cpt11&quot;, &quot;biology_7a_rjb_cpt46&quot;, &quot;biology_7a_rjb_cpt47&quot;]">限时训练</button><button type="button" class="step-feedback secondary" data-feedback-action="need_error_review" data-step-id="plant-only" data-concept-ids="[&quot;biology_7a_rjb_cpt11&quot;, &quot;biology_7a_rjb_cpt46&quot;, &quot;biology_7a_rjb_cpt47&quot;]">加入错题本</button></div></section><section class="lesson-section kind-comparison" id="comparison"><p class="section-kind">comparison</p><h2>动植物细胞对比</h2><span class="method-tag" data-method-id="time_blocking" title="以时间块为单位安排任务，用专注比替代任务完成率来衡量效率。">方法：时间分块法</span><div class="comparison"><div><strong>动物细胞</strong><p>有细胞膜、细胞质、细胞核、线粒体；无细胞壁、叶绿体、大液泡。</p></div><span aria-hidden="true">→</span><div><strong>植物细胞</strong><p>有细胞膜、细胞质、细胞核、线粒体，还有细胞壁、叶绿体、大液泡。</p></div></div><div class="step-feedback-row"><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="comparison" data-concept-ids="[&quot;biology_7a_rjb_cpt11&quot;, &quot;biology_7a_rjb_cpt46&quot;, &quot;biology_7a_rjb_cpt47&quot;]">这一步没看懂</button><button type="button" class="step-feedback secondary" data-feedback-action="need_method_hint" data-step-id="comparison" data-concept-ids="[&quot;biology_7a_rjb_cpt11&quot;, &quot;biology_7a_rjb_cpt46&quot;, &quot;biology_7a_rjb_cpt47&quot;]">需要方法提示</button><button type="button" class="step-feedback secondary" data-feedback-action="need_timed_practice" data-step-id="comparison" data-concept-ids="[&quot;biology_7a_rjb_cpt11&quot;, &quot;biology_7a_rjb_cpt46&quot;, &quot;biology_7a_rjb_cpt47&quot;]">限时训练</button><button type="button" class="step-feedback secondary" data-feedback-action="need_error_review" data-step-id="comparison" data-concept-ids="[&quot;biology_7a_rjb_cpt11&quot;, &quot;biology_7a_rjb_cpt46&quot;, &quot;biology_7a_rjb_cpt47&quot;]">加入错题本</button></div></section><section class="lesson-section kind-answer" id="final-answer"><p class="section-kind">answer</p><h2>答题要点</h2><span class="method-tag" data-method-id="three_color_pen" title="用黑、蓝、红三色区分考试时间内完成、超时完成和错误，判断该补基础、练速度还是做专题。">方法：三色笔刷题法</span><p class="answer-value">动植物细胞共有细胞膜、细胞质、细胞核、线粒体；植物细胞特有细胞壁、叶绿体、液泡。</p><p>细胞壁、叶绿体、液泡是植物细胞区别于动物细胞的三个主要结构。</p><div class="step-feedback-row"><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="final-answer" data-concept-ids="[&quot;biology_7a_rjb_cpt11&quot;, &quot;biology_7a_rjb_cpt46&quot;, &quot;biology_7a_rjb_cpt47&quot;]">这一步没看懂</button><button type="button" class="step-feedback secondary" data-feedback-action="need_method_hint" data-step-id="final-answer" data-concept-ids="[&quot;biology_7a_rjb_cpt11&quot;, &quot;biology_7a_rjb_cpt46&quot;, &quot;biology_7a_rjb_cpt47&quot;]">需要方法提示</button><button type="button" class="step-feedback secondary" data-feedback-action="need_timed_practice" data-step-id="final-answer" data-concept-ids="[&quot;biology_7a_rjb_cpt11&quot;, &quot;biology_7a_rjb_cpt46&quot;, &quot;biology_7a_rjb_cpt47&quot;]">限时训练</button><button type="button" class="step-feedback secondary" data-feedback-action="need_error_review" data-step-id="final-answer" data-concept-ids="[&quot;biology_7a_rjb_cpt11&quot;, &quot;biology_7a_rjb_cpt46&quot;, &quot;biology_7a_rjb_cpt47&quot;]">加入错题本</button></div></section><section class="self-check" data-check-id="check-q1" data-correct-index="1"><h2>30 秒自检</h2><p>观察细胞模式图时，判断它是植物细胞还是动物细胞，最可靠的依据是什么？</p><div class="self-check-choices"><button type="button" data-self-check-index="0">是否有细胞核</button><button type="button" data-self-check-index="1">是否有细胞壁</button><button type="button" data-self-check-index="2">是否有线粒体</button></div><p class="self-check-result" aria-live="polite"></p></section></article></main>
       <aside class="lesson-rail" aria-label="学习路线"><ol class="rail-steps"><li>术语</li><li>识别</li><li>推理</li><li>辨析</li><li>自检</li></ol></aside>
     </div>
     <div id="suggested-next-task" class="suggested-task" hidden aria-live="polite"></div>
@@ -513,7 +540,7 @@ button:focus-visible {
     </div>
     <div id="feedback-message" class="sr-status" aria-live="polite"></div>
   </div>
-  <script id="lesson-data" type="application/json">{"schemaVersion": 1, "lessonId": "biology-cell-structure-2026-07-15-q1", "subject": "biology", "title": "细胞结构 · 第 1 问：植物细胞与动物细胞的区别", "questions": [{"id": "q1", "title": "动植物细胞结构比较", "objective": "说出植物细胞和动物细胞共有的结构，以及植物细胞特有的结构。", "bookReference": "人教版七年级上册 §2.1 细胞是生命活动的基本单位", "concepts": [{"id": "biology_7a_rjb_cpt11", "name": "细胞", "confidence": "high"}, {"id": "biology_7a_rjb_cpt46", "name": "植物细胞的基本结构", "confidence": "high"}, {"id": "biology_7a_rjb_cpt47", "name": "动物细胞的基本结构", "confidence": "high"}], "sections": [{"id": "what-is-asked", "kind": "reasoning", "title": "这一问在问什么", "paragraphs": ["题目给出植物细胞和动物细胞的模式图，要求：", "1. 标出细胞各结构的名称；", "2. 判断哪些是植物细胞特有的结构。"]}, {"id": "definition-cell", "kind": "definition", "title": "细胞是生命活动的基本单位", "paragraphs": ["除病毒外，生物体都是由细胞构成的。细胞是生物体结构和功能的基本单位。"]}, {"id": "common-structures", "kind": "rule", "title": "动植物细胞共有的结构", "paragraphs": ["细胞膜：控制物质进出。", "细胞质：进行许多生命活动。", "细胞核：含有遗传物质，控制细胞生命活动。", "线粒体：呼吸作用的主要场所。"]}, {"id": "plant-only", "kind": "rule", "title": "植物细胞特有的结构", "paragraphs": ["细胞壁：位于细胞膜外，起保护和支持作用。", "叶绿体：光合作用场所。", "液泡：成熟植物细胞中有大液泡，储存营养物质。"]}, {"id": "comparison", "kind": "comparison", "title": "动植物细胞对比", "before": {"title": "动物细胞", "text": "有细胞膜、细胞质、细胞核、线粒体；无细胞壁、叶绿体、大液泡。"}, "after": {"title": "植物细胞", "text": "有细胞膜、细胞质、细胞核、线粒体，还有细胞壁、叶绿体、大液泡。"}}, {"id": "final-answer", "kind": "answer", "title": "答题要点", "answer": "动植物细胞共有细胞膜、细胞质、细胞核、线粒体；植物细胞特有细胞壁、叶绿体、液泡。", "evidence": "细胞壁、叶绿体、液泡是植物细胞区别于动物细胞的三个主要结构。"}], "selfCheck": {"id": "check-q1", "prompt": "观察细胞模式图时，判断它是植物细胞还是动物细胞，最可靠的依据是什么？", "choices": ["是否有细胞核", "是否有细胞壁", "是否有线粒体"], "correctIndex": 1, "explanation": "动植物细胞都有细胞核和线粒体，但动物细胞没有细胞壁，植物细胞有细胞壁，这是最可靠的区别依据。"}}]}</script>
+  <script id="lesson-data" type="application/json">{"schemaVersion": 1, "lessonId": "biology-cell-structure-2026-07-15-q1", "subject": "biology", "title": "细胞结构 · 第 1 问：植物细胞与动物细胞的区别", "questions": [{"id": "q1", "title": "动植物细胞结构比较", "objective": "说出植物细胞和动物细胞共有的结构，以及植物细胞特有的结构。", "bookReference": "人教版七年级上册 §2.1 细胞是生命活动的基本单位", "concepts": [{"id": "biology_7a_rjb_cpt11", "name": "细胞", "confidence": "high"}, {"id": "biology_7a_rjb_cpt46", "name": "植物细胞的基本结构", "confidence": "high"}, {"id": "biology_7a_rjb_cpt47", "name": "动物细胞的基本结构", "confidence": "high"}], "sections": [{"id": "what-is-asked", "kind": "reasoning", "method": "reverse_reconstruction", "title": "这一问在问什么", "paragraphs": ["题目给出植物细胞和动物细胞的模式图，要求：", "1. 标出细胞各结构的名称；", "2. 判断哪些是植物细胞特有的结构。"]}, {"id": "definition-cell", "kind": "definition", "title": "细胞是生命活动的基本单位", "paragraphs": ["除病毒外，生物体都是由细胞构成的。细胞是生物体结构和功能的基本单位。"]}, {"id": "common-structures", "kind": "rule", "method": "math_brainstorm_network", "title": "动植物细胞共有的结构", "paragraphs": ["细胞膜：控制物质进出。", "细胞质：进行许多生命活动。", "细胞核：含有遗传物质，控制细胞生命活动。", "线粒体：呼吸作用的主要场所。"]}, {"id": "plant-only", "kind": "rule", "method": "copy_card_error_book", "title": "植物细胞特有的结构", "paragraphs": ["细胞壁：位于细胞膜外，起保护和支持作用。", "叶绿体：光合作用场所。", "液泡：成熟植物细胞中有大液泡，储存营养物质。"]}, {"id": "comparison", "kind": "comparison", "method": "time_blocking", "title": "动植物细胞对比", "before": {"title": "动物细胞", "text": "有细胞膜、细胞质、细胞核、线粒体；无细胞壁、叶绿体、大液泡。"}, "after": {"title": "植物细胞", "text": "有细胞膜、细胞质、细胞核、线粒体，还有细胞壁、叶绿体、大液泡。"}}, {"id": "final-answer", "kind": "answer", "method": "three_color_pen", "title": "答题要点", "answer": "动植物细胞共有细胞膜、细胞质、细胞核、线粒体；植物细胞特有细胞壁、叶绿体、液泡。", "evidence": "细胞壁、叶绿体、液泡是植物细胞区别于动物细胞的三个主要结构。"}], "selfCheck": {"id": "check-q1", "prompt": "观察细胞模式图时，判断它是植物细胞还是动物细胞，最可靠的依据是什么？", "choices": ["是否有细胞核", "是否有细胞壁", "是否有线粒体"], "correctIndex": 1, "explanation": "动植物细胞都有细胞核和线粒体，但动物细胞没有细胞壁，植物细胞有细胞壁，这是最可靠的区别依据。"}}]}</script>
   <script type="module">export const FEEDBACK_QUEUE_KEY = 'study_feedback_queue_v1';
 
 const ALLOWED_ACTIONS = new Set([
@@ -522,6 +549,9 @@ const ALLOWED_ACTIONS = new Set([
   'understood',
   'self_check_passed',
   'self_check_failed',
+  'need_method_hint',
+  'need_timed_practice',
+  'need_error_review',
 ]);
 
 export function createFeedbackEvent({
@@ -625,7 +655,10 @@ function renderSuggestedTask(documentRef, task) {
     return;
   }
   container.hidden = false;
-  container.innerHTML = `<span class="suggested-label">建议下一步</span><span class="suggested-body">${task.priority} · ${task.concept_name}：${task.action} — ${task.deliverable}</span>`;
+  const methodLine = task.method && task.method_tip
+    ? `（建议方法：${task.method_tip}）`
+    : '';
+  container.innerHTML = `<span class="suggested-label">建议下一步</span><span class="suggested-body">${task.priority} · ${task.concept_name}：${task.action} — ${task.deliverable} ${methodLine}</span>`;
 }
 
 export function buildFeedbackPrompt(event, lesson) {
@@ -635,6 +668,12 @@ export function buildFeedbackPrompt(event, lesson) {
       ? '需要一个更简单的例题'
       : event.action === 'understood'
       ? '理解了，但希望再确认一下'
+      : event.action === 'need_method_hint'
+      ? '需要方法提示：这一步该用什么方法思考'
+      : event.action === 'need_timed_practice'
+      ? '需要限时训练：想练速度和节奏'
+      : event.action === 'need_error_review'
+      ? '需要错题重做：这道题要进入错题本'
       : '这一步没看懂';
   return `${lesson.title}，${question?.title ?? event.question_id}，步骤 ${event.step_id}：${actionText}。请从更基础的定义重新解释。`;
 }

@@ -18,6 +18,7 @@
         {
           "id": "what-is-asked",
           "kind": "reasoning",
+          "method": "reverse_reconstruction",
           "title": "这一问在问什么",
           "paragraphs": [
             "题目给出植物细胞和动物细胞的模式图，要求：",
@@ -36,6 +37,7 @@
         {
           "id": "common-structures",
           "kind": "rule",
+          "method": "math_brainstorm_network",
           "title": "动植物细胞共有的结构",
           "paragraphs": [
             "细胞膜：控制物质进出。",
@@ -47,6 +49,7 @@
         {
           "id": "plant-only",
           "kind": "rule",
+          "method": "copy_card_error_book",
           "title": "植物细胞特有的结构",
           "paragraphs": [
             "细胞壁：位于细胞膜外，起保护和支持作用。",
@@ -57,6 +60,7 @@
         {
           "id": "comparison",
           "kind": "comparison",
+          "method": "time_blocking",
           "title": "动植物细胞对比",
           "before": {"title": "动物细胞", "text": "有细胞膜、细胞质、细胞核、线粒体；无细胞壁、叶绿体、大液泡。"},
           "after": {"title": "植物细胞", "text": "有细胞膜、细胞质、细胞核、线粒体，还有细胞壁、叶绿体、大液泡。"}
@@ -64,6 +68,7 @@
         {
           "id": "final-answer",
           "kind": "answer",
+          "method": "three_color_pen",
           "title": "答题要点",
           "answer": "动植物细胞共有细胞膜、细胞质、细胞核、线粒体；植物细胞特有细胞壁、叶绿体、液泡。",
           "evidence": "细胞壁、叶绿体、液泡是植物细胞区别于动物细胞的三个主要结构。"

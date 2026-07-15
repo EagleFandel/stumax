@@ -197,6 +197,19 @@ body {
   letter-spacing: 0.5px;
 }
 
+.method-tag {
+  display: inline-block;
+  margin: 0 0 12px 8px;
+  padding: 2px 10px;
+  border: 1px solid var(--focus);
+  border-radius: var(--radius);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--focus);
+  background: rgba(27, 54, 93, 0.06);
+  cursor: help;
+}
+
 .lesson-section h2 {
   margin: 0 0 16px;
   font: 21px/1.4 var(--font-serif);
@@ -362,8 +375,14 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
-.step-feedback {
+.step-feedback-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-top: 16px;
+}
+
+.step-feedback {
   font-size: 14px;
   color: var(--text-muted);
   background: transparent;
@@ -372,6 +391,14 @@ button:focus-visible {
 
 .step-feedback:hover {
   background: var(--surface-muted);
+  border-style: solid;
+}
+
+.step-feedback.secondary {
+  font-size: 13px;
+  padding: 6px 12px;
+  min-height: 36px;
+  color: var(--text-secondary);
   border-style: solid;
 }
 
@@ -501,7 +528,7 @@ button:focus-visible {
     </header>
     <nav class="question-nav" aria-label="小问导航"><button type="button" data-question-target="q1">斜面上静止物体的受力分析</button></nav>
     <div class="lesson-layout">
-      <main id="lesson-main" tabindex="-1"><article class="question" data-question-id="q1"><p class="objective">正确画出斜面上静止物体所受的重力、支持力和静摩擦力，并说明方向。</p><div class="book-reference"><strong>对照纸质题：</strong>人教版八年级下册 §8.3 摩擦力</div><section class="lesson-section kind-reasoning" id="what-is-asked"><p class="section-kind">reasoning</p><h2>这一问在问什么</h2><p>一个物体静止在粗糙斜面上，要求：</p><p>1. 分析物体受到几个力；</p><p>2. 说明每个力的施力物体和方向。</p><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="what-is-asked" data-concept-ids="[&quot;physics_8b_rjb_skl3&quot;, &quot;physics_8b_rjb_cpt23&quot;, &quot;physics_8b_rjb_cpt1&quot;]">这一步没看懂</button></section><section class="lesson-section kind-definition" id="definition-force"><p class="section-kind">definition</p><h2>力的基本概念</h2><p>力是物体对物体的作用。分析受力时，只考虑研究对象受到的力，不考虑它施加给其他物体的力。</p><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="definition-force" data-concept-ids="[&quot;physics_8b_rjb_skl3&quot;, &quot;physics_8b_rjb_cpt23&quot;, &quot;physics_8b_rjb_cpt1&quot;]">这一步没看懂</button></section><section class="lesson-section kind-rule" id="gravity"><p class="section-kind">rule</p><h2>重力 G</h2><p>施力物体：地球。</p><p>方向：竖直向下。</p><p>作用点：物体重心。</p><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="gravity" data-concept-ids="[&quot;physics_8b_rjb_skl3&quot;, &quot;physics_8b_rjb_cpt23&quot;, &quot;physics_8b_rjb_cpt1&quot;]">这一步没看懂</button></section><section class="lesson-section kind-rule" id="normal-force"><p class="section-kind">rule</p><h2>支持力 N</h2><p>施力物体：斜面。</p><p>方向：垂直于接触面向上。</p><p>注意：支持力方向垂直于斜面，不是竖直向上。</p><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="normal-force" data-concept-ids="[&quot;physics_8b_rjb_skl3&quot;, &quot;physics_8b_rjb_cpt23&quot;, &quot;physics_8b_rjb_cpt1&quot;]">这一步没看懂</button></section><section class="lesson-section kind-rule" id="friction"><p class="section-kind">rule</p><h2>静摩擦力 f</h2><p>施力物体：斜面。</p><p>方向：沿斜面向上。</p><p>原因：物体有沿斜面下滑的趋势，静摩擦力阻碍相对运动趋势。</p><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="friction" data-concept-ids="[&quot;physics_8b_rjb_skl3&quot;, &quot;physics_8b_rjb_cpt23&quot;, &quot;physics_8b_rjb_cpt1&quot;]">这一步没看懂</button></section><section class="lesson-section kind-reasoning" id="equilibrium"><p class="section-kind">reasoning</p><h2>为什么物体能保持静止</h2><p>物体静止，说明合力为零。</p><p>将重力沿斜面和垂直斜面分解：沿斜面向下的分力与静摩擦力平衡；垂直斜面的分力与支持力平衡。</p><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="equilibrium" data-concept-ids="[&quot;physics_8b_rjb_skl3&quot;, &quot;physics_8b_rjb_cpt23&quot;, &quot;physics_8b_rjb_cpt1&quot;]">这一步没看懂</button></section><section class="lesson-section kind-answer" id="final-answer"><p class="section-kind">answer</p><h2>受力分析结果</h2><p class="answer-value">物体受 3 个力：重力（竖直向下）、支持力（垂直斜面向上）、静摩擦力（沿斜面向上）。</p><p>静止物体合力为零；有下滑趋势，所以存在沿斜面向上的静摩擦力。</p><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="final-answer" data-concept-ids="[&quot;physics_8b_rjb_skl3&quot;, &quot;physics_8b_rjb_cpt23&quot;, &quot;physics_8b_rjb_cpt1&quot;]">这一步没看懂</button></section><section class="self-check" data-check-id="check-q1" data-correct-index="1"><h2>30 秒自检</h2><p>若斜面光滑（无摩擦），静止在斜面上的物体会怎样？</p><div class="self-check-choices"><button type="button" data-self-check-index="0">仍然保持静止</button><button type="button" data-self-check-index="1">沿斜面加速下滑</button><button type="button" data-self-check-index="2">沿斜面匀速下滑</button></div><p class="self-check-result" aria-live="polite"></p></section></article></main>
+      <main id="lesson-main" tabindex="-1"><article class="question" data-question-id="q1"><p class="objective">正确画出斜面上静止物体所受的重力、支持力和静摩擦力，并说明方向。</p><div class="book-reference"><strong>对照纸质题：</strong>人教版八年级下册 §8.3 摩擦力</div><section class="lesson-section kind-reasoning" id="what-is-asked"><p class="section-kind">reasoning</p><h2>这一问在问什么</h2><span class="method-tag" data-method-id="reverse_reconstruction" title="以题目为图纸，缺什么补什么，是二轮最高效的查漏补缺方式。">方法：逆向重构法</span><p>一个物体静止在粗糙斜面上，要求：</p><p>1. 分析物体受到几个力；</p><p>2. 说明每个力的施力物体和方向。</p><div class="step-feedback-row"><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="what-is-asked" data-concept-ids="[&quot;physics_8b_rjb_skl3&quot;, &quot;physics_8b_rjb_cpt23&quot;, &quot;physics_8b_rjb_cpt1&quot;]">这一步没看懂</button><button type="button" class="step-feedback secondary" data-feedback-action="need_method_hint" data-step-id="what-is-asked" data-concept-ids="[&quot;physics_8b_rjb_skl3&quot;, &quot;physics_8b_rjb_cpt23&quot;, &quot;physics_8b_rjb_cpt1&quot;]">需要方法提示</button><button type="button" class="step-feedback secondary" data-feedback-action="need_timed_practice" data-step-id="what-is-asked" data-concept-ids="[&quot;physics_8b_rjb_skl3&quot;, &quot;physics_8b_rjb_cpt23&quot;, &quot;physics_8b_rjb_cpt1&quot;]">限时训练</button><button type="button" class="step-feedback secondary" data-feedback-action="need_error_review" data-step-id="what-is-asked" data-concept-ids="[&quot;physics_8b_rjb_skl3&quot;, &quot;physics_8b_rjb_cpt23&quot;, &quot;physics_8b_rjb_cpt1&quot;]">加入错题本</button></div></section><section class="lesson-section kind-definition" id="definition-force"><p class="section-kind">definition</p><h2>力的基本概念</h2><span class="method-tag" data-method-id="math_brainstorm_network" title="打牢基础不能只看，要闭眼回忆、核对、补漏、练例题。">方法：头脑风暴构建知识网络</span><p>力是物体对物体的作用。分析受力时，只考虑研究对象受到的力，不考虑它施加给其他物体的力。</p><div class="step-feedback-row"><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="definition-force" data-concept-ids="[&quot;physics_8b_rjb_skl3&quot;, &quot;physics_8b_rjb_cpt23&quot;, &quot;physics_8b_rjb_cpt1&quot;]">这一步没看懂</button><button type="button" class="step-feedback secondary" data-feedback-action="need_method_hint" data-step-id="definition-force" data-concept-ids="[&quot;physics_8b_rjb_skl3&quot;, &quot;physics_8b_rjb_cpt23&quot;, &quot;physics_8b_rjb_cpt1&quot;]">需要方法提示</button><button type="button" class="step-feedback secondary" data-feedback-action="need_timed_practice" data-step-id="definition-force" data-concept-ids="[&quot;physics_8b_rjb_skl3&quot;, &quot;physics_8b_rjb_cpt23&quot;, &quot;physics_8b_rjb_cpt1&quot;]">限时训练</button><button type="button" class="step-feedback secondary" data-feedback-action="need_error_review" data-step-id="definition-force" data-concept-ids="[&quot;physics_8b_rjb_skl3&quot;, &quot;physics_8b_rjb_cpt23&quot;, &quot;physics_8b_rjb_cpt1&quot;]">加入错题本</button></div></section><section class="lesson-section kind-rule" id="gravity"><p class="section-kind">rule</p><h2>重力 G</h2><p>施力物体：地球。</p><p>方向：竖直向下。</p><p>作用点：物体重心。</p><div class="step-feedback-row"><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="gravity" data-concept-ids="[&quot;physics_8b_rjb_skl3&quot;, &quot;physics_8b_rjb_cpt23&quot;, &quot;physics_8b_rjb_cpt1&quot;]">这一步没看懂</button><button type="button" class="step-feedback secondary" data-feedback-action="need_method_hint" data-step-id="gravity" data-concept-ids="[&quot;physics_8b_rjb_skl3&quot;, &quot;physics_8b_rjb_cpt23&quot;, &quot;physics_8b_rjb_cpt1&quot;]">需要方法提示</button><button type="button" class="step-feedback secondary" data-feedback-action="need_timed_practice" data-step-id="gravity" data-concept-ids="[&quot;physics_8b_rjb_skl3&quot;, &quot;physics_8b_rjb_cpt23&quot;, &quot;physics_8b_rjb_cpt1&quot;]">限时训练</button><button type="button" class="step-feedback secondary" data-feedback-action="need_error_review" data-step-id="gravity" data-concept-ids="[&quot;physics_8b_rjb_skl3&quot;, &quot;physics_8b_rjb_cpt23&quot;, &quot;physics_8b_rjb_cpt1&quot;]">加入错题本</button></div></section><section class="lesson-section kind-rule" id="normal-force"><p class="section-kind">rule</p><h2>支持力 N</h2><p>施力物体：斜面。</p><p>方向：垂直于接触面向上。</p><p>注意：支持力方向垂直于斜面，不是竖直向上。</p><div class="step-feedback-row"><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="normal-force" data-concept-ids="[&quot;physics_8b_rjb_skl3&quot;, &quot;physics_8b_rjb_cpt23&quot;, &quot;physics_8b_rjb_cpt1&quot;]">这一步没看懂</button><button type="button" class="step-feedback secondary" data-feedback-action="need_method_hint" data-step-id="normal-force" data-concept-ids="[&quot;physics_8b_rjb_skl3&quot;, &quot;physics_8b_rjb_cpt23&quot;, &quot;physics_8b_rjb_cpt1&quot;]">需要方法提示</button><button type="button" class="step-feedback secondary" data-feedback-action="need_timed_practice" data-step-id="normal-force" data-concept-ids="[&quot;physics_8b_rjb_skl3&quot;, &quot;physics_8b_rjb_cpt23&quot;, &quot;physics_8b_rjb_cpt1&quot;]">限时训练</button><button type="button" class="step-feedback secondary" data-feedback-action="need_error_review" data-step-id="normal-force" data-concept-ids="[&quot;physics_8b_rjb_skl3&quot;, &quot;physics_8b_rjb_cpt23&quot;, &quot;physics_8b_rjb_cpt1&quot;]">加入错题本</button></div></section><section class="lesson-section kind-rule" id="friction"><p class="section-kind">rule</p><h2>静摩擦力 f</h2><span class="method-tag" data-method-id="two_x_rule" title="避免在难题上死磕或过早放弃，用 2 倍考试时间来判断是否继续。">方法：2 倍法则</span><p>施力物体：斜面。</p><p>方向：沿斜面向上。</p><p>原因：物体有沿斜面下滑的趋势，静摩擦力阻碍相对运动趋势。</p><div class="step-feedback-row"><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="friction" data-concept-ids="[&quot;physics_8b_rjb_skl3&quot;, &quot;physics_8b_rjb_cpt23&quot;, &quot;physics_8b_rjb_cpt1&quot;]">这一步没看懂</button><button type="button" class="step-feedback secondary" data-feedback-action="need_method_hint" data-step-id="friction" data-concept-ids="[&quot;physics_8b_rjb_skl3&quot;, &quot;physics_8b_rjb_cpt23&quot;, &quot;physics_8b_rjb_cpt1&quot;]">需要方法提示</button><button type="button" class="step-feedback secondary" data-feedback-action="need_timed_practice" data-step-id="friction" data-concept-ids="[&quot;physics_8b_rjb_skl3&quot;, &quot;physics_8b_rjb_cpt23&quot;, &quot;physics_8b_rjb_cpt1&quot;]">限时训练</button><button type="button" class="step-feedback secondary" data-feedback-action="need_error_review" data-step-id="friction" data-concept-ids="[&quot;physics_8b_rjb_skl3&quot;, &quot;physics_8b_rjb_cpt23&quot;, &quot;physics_8b_rjb_cpt1&quot;]">加入错题本</button></div></section><section class="lesson-section kind-reasoning" id="equilibrium"><p class="section-kind">reasoning</p><h2>为什么物体能保持静止</h2><span class="method-tag" data-method-id="reverse_reconstruction" title="以题目为图纸，缺什么补什么，是二轮最高效的查漏补缺方式。">方法：逆向重构法</span><p>物体静止，说明合力为零。</p><p>将重力沿斜面和垂直斜面分解：沿斜面向下的分力与静摩擦力平衡；垂直斜面的分力与支持力平衡。</p><div class="step-feedback-row"><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="equilibrium" data-concept-ids="[&quot;physics_8b_rjb_skl3&quot;, &quot;physics_8b_rjb_cpt23&quot;, &quot;physics_8b_rjb_cpt1&quot;]">这一步没看懂</button><button type="button" class="step-feedback secondary" data-feedback-action="need_method_hint" data-step-id="equilibrium" data-concept-ids="[&quot;physics_8b_rjb_skl3&quot;, &quot;physics_8b_rjb_cpt23&quot;, &quot;physics_8b_rjb_cpt1&quot;]">需要方法提示</button><button type="button" class="step-feedback secondary" data-feedback-action="need_timed_practice" data-step-id="equilibrium" data-concept-ids="[&quot;physics_8b_rjb_skl3&quot;, &quot;physics_8b_rjb_cpt23&quot;, &quot;physics_8b_rjb_cpt1&quot;]">限时训练</button><button type="button" class="step-feedback secondary" data-feedback-action="need_error_review" data-step-id="equilibrium" data-concept-ids="[&quot;physics_8b_rjb_skl3&quot;, &quot;physics_8b_rjb_cpt23&quot;, &quot;physics_8b_rjb_cpt1&quot;]">加入错题本</button></div></section><section class="lesson-section kind-answer" id="final-answer"><p class="section-kind">answer</p><h2>受力分析结果</h2><span class="method-tag" data-method-id="copy_card_error_book" title="错题本的价值在于反复重做直到形成长期记忆；用复印和裁剪节省时间。">方法：复印卡片法</span><p class="answer-value">物体受 3 个力：重力（竖直向下）、支持力（垂直斜面向上）、静摩擦力（沿斜面向上）。</p><p>静止物体合力为零；有下滑趋势，所以存在沿斜面向上的静摩擦力。</p><div class="step-feedback-row"><button type="button" class="step-feedback" data-feedback-action="not_understood" data-step-id="final-answer" data-concept-ids="[&quot;physics_8b_rjb_skl3&quot;, &quot;physics_8b_rjb_cpt23&quot;, &quot;physics_8b_rjb_cpt1&quot;]">这一步没看懂</button><button type="button" class="step-feedback secondary" data-feedback-action="need_method_hint" data-step-id="final-answer" data-concept-ids="[&quot;physics_8b_rjb_skl3&quot;, &quot;physics_8b_rjb_cpt23&quot;, &quot;physics_8b_rjb_cpt1&quot;]">需要方法提示</button><button type="button" class="step-feedback secondary" data-feedback-action="need_timed_practice" data-step-id="final-answer" data-concept-ids="[&quot;physics_8b_rjb_skl3&quot;, &quot;physics_8b_rjb_cpt23&quot;, &quot;physics_8b_rjb_cpt1&quot;]">限时训练</button><button type="button" class="step-feedback secondary" data-feedback-action="need_error_review" data-step-id="final-answer" data-concept-ids="[&quot;physics_8b_rjb_skl3&quot;, &quot;physics_8b_rjb_cpt23&quot;, &quot;physics_8b_rjb_cpt1&quot;]">加入错题本</button></div></section><section class="self-check" data-check-id="check-q1" data-correct-index="1"><h2>30 秒自检</h2><p>若斜面光滑（无摩擦），静止在斜面上的物体会怎样？</p><div class="self-check-choices"><button type="button" data-self-check-index="0">仍然保持静止</button><button type="button" data-self-check-index="1">沿斜面加速下滑</button><button type="button" data-self-check-index="2">沿斜面匀速下滑</button></div><p class="self-check-result" aria-live="polite"></p></section></article></main>
       <aside class="lesson-rail" aria-label="学习路线"><ol class="rail-steps"><li>术语</li><li>识别</li><li>推理</li><li>辨析</li><li>自检</li></ol></aside>
     </div>
     <div id="suggested-next-task" class="suggested-task" hidden aria-live="polite"></div>
@@ -513,7 +540,7 @@ button:focus-visible {
     </div>
     <div id="feedback-message" class="sr-status" aria-live="polite"></div>
   </div>
-  <script id="lesson-data" type="application/json">{"schemaVersion": 1, "lessonId": "physics-force-analysis-2026-07-15-q1", "subject": "physics", "title": "受力分析 · 第 1 问：斜面上静止物体的受力", "questions": [{"id": "q1", "title": "斜面上静止物体的受力分析", "objective": "正确画出斜面上静止物体所受的重力、支持力和静摩擦力，并说明方向。", "bookReference": "人教版八年级下册 §8.3 摩擦力", "concepts": [{"id": "physics_8b_rjb_skl3", "name": "受力分析", "confidence": "high"}, {"id": "physics_8b_rjb_cpt23", "name": "牛顿第一定律", "confidence": "medium"}, {"id": "physics_8b_rjb_cpt1", "name": "力", "confidence": "high"}], "sections": [{"id": "what-is-asked", "kind": "reasoning", "title": "这一问在问什么", "paragraphs": ["一个物体静止在粗糙斜面上，要求：", "1. 分析物体受到几个力；", "2. 说明每个力的施力物体和方向。"]}, {"id": "definition-force", "kind": "definition", "title": "力的基本概念", "paragraphs": ["力是物体对物体的作用。分析受力时，只考虑研究对象受到的力，不考虑它施加给其他物体的力。"]}, {"id": "gravity", "kind": "rule", "title": "重力 G", "paragraphs": ["施力物体：地球。", "方向：竖直向下。", "作用点：物体重心。"]}, {"id": "normal-force", "kind": "rule", "title": "支持力 N", "paragraphs": ["施力物体：斜面。", "方向：垂直于接触面向上。", "注意：支持力方向垂直于斜面，不是竖直向上。"]}, {"id": "friction", "kind": "rule", "title": "静摩擦力 f", "paragraphs": ["施力物体：斜面。", "方向：沿斜面向上。", "原因：物体有沿斜面下滑的趋势，静摩擦力阻碍相对运动趋势。"]}, {"id": "equilibrium", "kind": "reasoning", "title": "为什么物体能保持静止", "paragraphs": ["物体静止，说明合力为零。", "将重力沿斜面和垂直斜面分解：沿斜面向下的分力与静摩擦力平衡；垂直斜面的分力与支持力平衡。"]}, {"id": "final-answer", "kind": "answer", "title": "受力分析结果", "answer": "物体受 3 个力：重力（竖直向下）、支持力（垂直斜面向上）、静摩擦力（沿斜面向上）。", "evidence": "静止物体合力为零；有下滑趋势，所以存在沿斜面向上的静摩擦力。"}], "selfCheck": {"id": "check-q1", "prompt": "若斜面光滑（无摩擦），静止在斜面上的物体会怎样？", "choices": ["仍然保持静止", "沿斜面加速下滑", "沿斜面匀速下滑"], "correctIndex": 1, "explanation": "光滑斜面没有静摩擦力，重力沿斜面向下的分力会使物体产生加速度，沿斜面加速下滑。"}}]}</script>
+  <script id="lesson-data" type="application/json">{"schemaVersion": 1, "lessonId": "physics-force-analysis-2026-07-15-q1", "subject": "physics", "title": "受力分析 · 第 1 问：斜面上静止物体的受力", "questions": [{"id": "q1", "title": "斜面上静止物体的受力分析", "objective": "正确画出斜面上静止物体所受的重力、支持力和静摩擦力，并说明方向。", "bookReference": "人教版八年级下册 §8.3 摩擦力", "concepts": [{"id": "physics_8b_rjb_skl3", "name": "受力分析", "confidence": "high"}, {"id": "physics_8b_rjb_cpt23", "name": "牛顿第一定律", "confidence": "medium"}, {"id": "physics_8b_rjb_cpt1", "name": "力", "confidence": "high"}], "sections": [{"id": "what-is-asked", "kind": "reasoning", "method": "reverse_reconstruction", "title": "这一问在问什么", "paragraphs": ["一个物体静止在粗糙斜面上，要求：", "1. 分析物体受到几个力；", "2. 说明每个力的施力物体和方向。"]}, {"id": "definition-force", "kind": "definition", "method": "math_brainstorm_network", "title": "力的基本概念", "paragraphs": ["力是物体对物体的作用。分析受力时，只考虑研究对象受到的力，不考虑它施加给其他物体的力。"]}, {"id": "gravity", "kind": "rule", "title": "重力 G", "paragraphs": ["施力物体：地球。", "方向：竖直向下。", "作用点：物体重心。"]}, {"id": "normal-force", "kind": "rule", "title": "支持力 N", "paragraphs": ["施力物体：斜面。", "方向：垂直于接触面向上。", "注意：支持力方向垂直于斜面，不是竖直向上。"]}, {"id": "friction", "kind": "rule", "method": "two_x_rule", "title": "静摩擦力 f", "paragraphs": ["施力物体：斜面。", "方向：沿斜面向上。", "原因：物体有沿斜面下滑的趋势，静摩擦力阻碍相对运动趋势。"]}, {"id": "equilibrium", "kind": "reasoning", "method": "reverse_reconstruction", "title": "为什么物体能保持静止", "paragraphs": ["物体静止，说明合力为零。", "将重力沿斜面和垂直斜面分解：沿斜面向下的分力与静摩擦力平衡；垂直斜面的分力与支持力平衡。"]}, {"id": "final-answer", "kind": "answer", "method": "copy_card_error_book", "title": "受力分析结果", "answer": "物体受 3 个力：重力（竖直向下）、支持力（垂直斜面向上）、静摩擦力（沿斜面向上）。", "evidence": "静止物体合力为零；有下滑趋势，所以存在沿斜面向上的静摩擦力。"}], "selfCheck": {"id": "check-q1", "prompt": "若斜面光滑（无摩擦），静止在斜面上的物体会怎样？", "choices": ["仍然保持静止", "沿斜面加速下滑", "沿斜面匀速下滑"], "correctIndex": 1, "explanation": "光滑斜面没有静摩擦力，重力沿斜面向下的分力会使物体产生加速度，沿斜面加速下滑。"}}]}</script>
   <script type="module">export const FEEDBACK_QUEUE_KEY = 'study_feedback_queue_v1';
 
 const ALLOWED_ACTIONS = new Set([
@@ -522,6 +549,9 @@ const ALLOWED_ACTIONS = new Set([
   'understood',
   'self_check_passed',
   'self_check_failed',
+  'need_method_hint',
+  'need_timed_practice',
+  'need_error_review',
 ]);
 
 export function createFeedbackEvent({
@@ -625,7 +655,10 @@ function renderSuggestedTask(documentRef, task) {
     return;
   }
   container.hidden = false;
-  container.innerHTML = `<span class="suggested-label">建议下一步</span><span class="suggested-body">${task.priority} · ${task.concept_name}：${task.action} — ${task.deliverable}</span>`;
+  const methodLine = task.method && task.method_tip
+    ? `（建议方法：${task.method_tip}）`
+    : '';
+  container.innerHTML = `<span class="suggested-label">建议下一步</span><span class="suggested-body">${task.priority} · ${task.concept_name}：${task.action} — ${task.deliverable} ${methodLine}</span>`;
 }
 
 export function buildFeedbackPrompt(event, lesson) {
@@ -635,6 +668,12 @@ export function buildFeedbackPrompt(event, lesson) {
       ? '需要一个更简单的例题'
       : event.action === 'understood'
       ? '理解了，但希望再确认一下'
+      : event.action === 'need_method_hint'
+      ? '需要方法提示：这一步该用什么方法思考'
+      : event.action === 'need_timed_practice'
+      ? '需要限时训练：想练速度和节奏'
+      : event.action === 'need_error_review'
+      ? '需要错题重做：这道题要进入错题本'
       : '这一步没看懂';
   return `${lesson.title}，${question?.title ?? event.question_id}，步骤 ${event.step_id}：${actionText}。请从更基础的定义重新解释。`;
 }
