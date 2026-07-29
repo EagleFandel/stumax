@@ -1,0 +1,18 @@
+[
+  {
+    "id": "CASE-READ-2008-AUTUMN-001",
+    "exam_year": 2008,
+    "session": "autumn",
+    "source_id": "SHMEEA-PAPER-2008-AUTUMN",
+    "paper_status": "official_full_page",
+    "answer_status": "unknown",
+    "redistribution": "link_only",
+    "passage_reference": "Official page image; full text is not mirrored.",
+    "item_reference": "Not assigned because adjudication_status is UNANALYSED.",
+    "question_demands": [],
+    "evidence_note": "Public record remains unanalysed until the item image and answer provenance are independently checked.",
+    "rule_ids": [],
+    "adjudication_status": "UNANALYSED",
+    "notes": "Historical intake record; unsuitable for proving the 2027 format."
+  }
+]

@@ -1,0 +1,9 @@
+.worktrees/
+private/materials/*
+!private/materials/.gitkeep
+private/attempts/*
+__pycache__/
+*.pyc
+.DS_Store
+.superpowers/brainstorm/
+.superpowers/sdd/

@@ -1,0 +1,1 @@
+attempt_id,attempted_at,student_id,paper_id,passage_id,item_id,mode,is_unseen,is_delayed,answer,key_status,is_correct,confidence_0_100,seconds,error_stage,rule_ids,evidence_note,next_action

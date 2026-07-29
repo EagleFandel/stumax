@@ -1,0 +1,25 @@
+{
+  "exam_year": 2027,
+  "target": "Shanghai autumn Gaokao English",
+  "status": "PROVISIONAL_BASELINE",
+  "baseline_year": 2026,
+  "total_score": 150,
+  "opportunities": 2,
+  "score_selection": "higher_of_january_and_june",
+  "written": {"score": 115, "minutes": 105},
+  "listening_speaking": {"score": 35, "minutes": 35},
+  "source_ids": ["SHEDU-GAOKAO-2026", "SHMEEA-SPRING-2026"],
+  "confirmed_for_target_year": [],
+  "requires_2027_confirmation": [
+    "total_score",
+    "opportunities",
+    "score_selection",
+    "written.score",
+    "written.minutes",
+    "listening_speaking.score",
+    "listening_speaking.minutes",
+    "internal_written_modules",
+    "listening_speaking_tasks",
+    "subjective_scoring_rubrics"
+  ]
+}

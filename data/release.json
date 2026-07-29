@@ -1,0 +1,53 @@
+{
+  "version": "2027.1.0-PROVISIONAL",
+  "target_year": 2027,
+  "baseline_year": 2026,
+  "status": "PROVISIONAL",
+  "required_module_ids": [
+    "language-use",
+    "cloze",
+    "reading",
+    "summary",
+    "translation",
+    "writing",
+    "listening-speaking",
+    "full-paper"
+  ],
+  "required_commands": [
+    "python3 -m compileall -q stumax_os scripts tests",
+    "python3 scripts/validate_content.py",
+    "python3 scripts/audit_release.py",
+    "python3 -m unittest discover -s tests -v",
+    "python3 scripts/summarize_attempts.py templates/attempts.csv",
+    "python3 scripts/summarize_subjective.py templates/subjective-reviews.csv",
+    "git diff --check",
+    "git status --short"
+  ],
+  "known_external_blockers": [
+    "2027 official administration, timing, opportunities, task structure, and scoring details remain unconfirmed",
+    "No legally usable frozen Shanghai formal-exam validation corpus with authoritative keys is registered",
+    "Official 2027 subjective-task rubrics are unavailable; project rubrics remain training-only",
+    "Official listening-speaking simulations are gated and remain link-only"
+  ],
+  "evidence_contracts": [
+    "Each public rule declares its ID, status, sources, applicability boundary, fallback, failure modes, evidence basis, counterexample search, and validation IDs.",
+    "All public rules remain PROVISIONAL until their Shanghai-specific validation evidence is registered.",
+    "Research sources use tier D and canonical publisher/venue metadata; official background sources do not upgrade whole operational rules beyond HYPOTHESIS.",
+    "Public materials remain link-only unless redistribution permission is confirmed; private materials remain Git-ignored.",
+    "Attempt metrics separate validation-eligible official or human-adjudicated answers from third-party practice and exclude unknown keys from score denominators."
+  ],
+  "rejected_heuristics": [
+    "Answer length, answer-position distribution, original-word recurrence, first-and-last-sentence-only main-idea, and absolute-word elimination are not answer rules.",
+    "Question-first is a personal A/B choice, not a universal default.",
+    "Comma or suffix algorithms, Chinese word-for-word translation, fixed-collocation-only selection, local-window-only cloze, polarity-only cloze, high-frequency-word guessing, whole-essay templates, and official-score conversion from training rubrics are rejected."
+  ],
+  "validated_sh_requirements": [
+    "Verify legal access, source identity, and authoritative answers for every Shanghai formal-exam item used.",
+    "Split complete passages or papers into development, tuning, and frozen validation sets.",
+    "Pre-register minimum sample size, effect threshold, harm threshold, and withdrawal conditions before viewing frozen results.",
+    "Complete independent double annotation, record disagreements, and obtain final human adjudication; AI cannot override official answers or adjudications.",
+    "Demonstrate transfer on delayed unseen materials; repeated seen items do not count as transfer.",
+    "Register a frozen validation ID, counterexample record, applicability boundary, and fallback for every rule proposed for upgrade.",
+    "Re-run content validation and the full test suite with no overall or task-level harm above the pre-registered threshold."
+  ]
+}

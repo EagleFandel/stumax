@@ -1,0 +1,1 @@
+attempt_id,attempted_at,student_id,exam_year,module,material_id,item_id,mode,is_unseen,is_delayed,key_status,is_correct,score,max_score,confidence_0_100,seconds,error_stage,rule_ids,evidence_note,next_action

@@ -1,0 +1,54 @@
+[
+  {
+    "id": "SH-2025PLUS-ABILITY-BASELINE",
+    "era": "2025_PLUS",
+    "structure_id": "SH-POST2025-TASKS-UNCONFIRMED",
+    "version": "2027.1.0",
+    "status": "PROVISIONAL",
+    "source_ids": ["SHMEEA-SPRING-2025", "SHMEEA-SPRING-2026", "SHMEEA-SPEAKING-2026"],
+    "stable_ability_ids": ["PREVIEW", "GIST", "DETAIL", "RELATION", "NOTE", "MEMORY", "PRONUNCIATION", "CONTENT", "FLUENCY", "REPAIR", "DEVICE"],
+    "task_fields": {
+      "task_types": {"status": "UNKNOWN", "value": null, "source_ids": []},
+      "task_count": {"status": "UNKNOWN", "value": null, "source_ids": []},
+      "prompt_format": {"status": "UNKNOWN", "value": null, "source_ids": []},
+      "preparation_seconds": {"status": "UNKNOWN", "value": null, "source_ids": []},
+      "replay_policy": {"status": "UNKNOWN", "value": null, "source_ids": []},
+      "response_seconds": {"status": "UNKNOWN", "value": null, "source_ids": []},
+      "recording_policy": {"status": "UNKNOWN", "value": null, "source_ids": []},
+      "navigation_policy": {"status": "UNKNOWN", "value": null, "source_ids": []},
+      "note_policy": {"status": "UNKNOWN", "value": null, "source_ids": []},
+      "scoring_dimensions": {"status": "UNKNOWN", "value": null, "source_ids": []}
+    },
+    "material_access": "gated_link_only",
+    "redistribution": "link_only",
+    "simulation_score_interpretation": "reference_only_not_formal",
+    "limitations": ["2027 task types, prompts, timings, navigation, note policy, and scoring dimensions are unconfirmed", "The 2026 official simulation is gated and its evaluation is not a formal score"],
+    "activation_gate": "Confirm each task field from a registered 2027 official source before enabling a task-specific procedure."
+  },
+  {
+    "id": "SH-PRE2025-HISTORICAL",
+    "era": "PRE_2025",
+    "structure_id": "SH-PRE2025-HISTORICAL-INCOMPATIBLE",
+    "version": "historical-reference-only",
+    "status": "INCOMPATIBLE_HISTORICAL",
+    "source_ids": ["SHMEEA-PAPER-2008-AUTUMN"],
+    "stable_ability_ids": ["GIST", "DETAIL", "RELATION", "MEMORY", "PRONUNCIATION", "CONTENT", "FLUENCY", "REPAIR"],
+    "task_fields": {
+      "task_types": {"status": "NOT_APPLICABLE", "value": null, "source_ids": []},
+      "task_count": {"status": "NOT_APPLICABLE", "value": null, "source_ids": []},
+      "prompt_format": {"status": "NOT_APPLICABLE", "value": null, "source_ids": []},
+      "preparation_seconds": {"status": "NOT_APPLICABLE", "value": null, "source_ids": []},
+      "replay_policy": {"status": "NOT_APPLICABLE", "value": null, "source_ids": []},
+      "response_seconds": {"status": "NOT_APPLICABLE", "value": null, "source_ids": []},
+      "recording_policy": {"status": "NOT_APPLICABLE", "value": null, "source_ids": []},
+      "navigation_policy": {"status": "NOT_APPLICABLE", "value": null, "source_ids": []},
+      "note_policy": {"status": "NOT_APPLICABLE", "value": null, "source_ids": []},
+      "scoring_dimensions": {"status": "NOT_APPLICABLE", "value": null, "source_ids": []}
+    },
+    "material_access": "historical_link_only",
+    "redistribution": "link_only",
+    "simulation_score_interpretation": "not_applicable",
+    "limitations": ["Pre-2025 task structures are historical and incompatible with the 2025+ ability baseline", "Historical paper metadata does not establish a current task procedure"],
+    "activation_gate": "Never activate this historical profile for 2025+ preparation; retain it only to prevent version mixing."
+  }
+]

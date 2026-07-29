@@ -1,0 +1,128 @@
+[
+  {
+    "id": "RUBRIC-SUMMARY-TRAINING-001",
+    "module_id": "summary",
+    "title": "概要写作项目训练量表",
+    "official": false,
+    "source_ids": ["MOE-HS-EN-2020", "SHMEEA-REVIEW-2026-SPRING", "RESEARCH-KINTSCH-VANDIJK-SUMMARY-1978"],
+    "version": "2027.0.3",
+    "official_score_conversion": null,
+    "disclaimer": "本量表是 Stumax 项目训练量表，非官方评分细则，不能换算上海高考正式分数。",
+    "dimensions": [
+      {
+        "id": "TASK_AND_COVERAGE",
+        "title": "任务与核心信息覆盖",
+        "min_score": 0,
+        "max_score": 4,
+        "descriptors": {"0": "未形成可识别概要或明显偏题", "2": "覆盖部分核心命题但有重要遗漏或冗余", "4": "覆盖必要核心命题且不被细节淹没"}
+      },
+      {
+        "id": "FIDELITY",
+        "title": "事实与关系忠实度",
+        "min_score": 0,
+        "max_score": 4,
+        "descriptors": {"0": "新增、反转或严重误述核心信息", "2": "基本忠实但有范围、关系或指代偏差", "4": "事实、范围、立场和关键关系均可回到原文"}
+      },
+      {
+        "id": "COMPRESSION_AND_ORGANIZATION",
+        "title": "压缩与组织",
+        "min_score": 0,
+        "max_score": 4,
+        "descriptors": {"0": "逐句拼接或结构无法理解", "2": "有压缩但重复、跳跃或关系不清", "4": "信息合并有效，关系与推进清楚"}
+      },
+      {
+        "id": "LANGUAGE_CONTROL",
+        "title": "语言准确与可读性",
+        "min_score": 0,
+        "max_score": 4,
+        "descriptors": {"0": "语言错误妨碍核心意义", "2": "可理解但有多处准确性或衔接问题", "4": "表达准确、简洁、连贯且符合任务语域"}
+      }
+    ],
+    "review_protocol": {"double_rating_recommended": true, "retain_disagreement": true, "ai_role": "second_opinion_only"},
+    "limitations": ["No public 2027 official summary rubric", "Dimension totals cannot be converted to an official score"]
+  },
+  {
+    "id": "RUBRIC-TRANSLATION-TRAINING-001",
+    "module_id": "translation",
+    "title": "中译英项目训练量表",
+    "official": false,
+    "source_ids": ["MOE-HS-EN-2020", "SHMEEA-REVIEW-2026-SPRING", "RESEARCH-PACTE-TRANSLATION-2005"],
+    "version": "2027.0.3",
+    "official_score_conversion": null,
+    "disclaimer": "本量表是 Stumax 项目训练量表，非官方评分细则，不能换算上海高考正式分数，也不宣称唯一标准译文。",
+    "dimensions": [
+      {
+        "id": "MEANING_FIDELITY",
+        "title": "信息与逻辑保真",
+        "min_score": 0,
+        "max_score": 4,
+        "descriptors": {"0": "核心信息缺失或反转", "2": "主旨可辨但有信息块、范围或关系偏差", "4": "核心与限定信息、逻辑和语气完整保留"}
+      },
+      {
+        "id": "ENGLISH_STRUCTURE",
+        "title": "英语结构与成句",
+        "min_score": 0,
+        "max_score": 4,
+        "descriptors": {"0": "未形成可理解英语句子", "2": "基本成句但结构受中文顺序干扰", "4": "主干清楚，信息块和关系用自然英语组织"}
+      },
+      {
+        "id": "ACCURACY_AND_COLLOCATION",
+        "title": "语法、词汇与搭配",
+        "min_score": 0,
+        "max_score": 4,
+        "descriptors": {"0": "错误持续妨碍理解", "2": "大意清楚但有若干语法或搭配问题", "4": "语法、词义和搭配准确，竞争表达均经核义"}
+      },
+      {
+        "id": "REGISTER_AND_READABILITY",
+        "title": "语域与可读性",
+        "min_score": 0,
+        "max_score": 4,
+        "descriptors": {"0": "语域或表达严重不合语境", "2": "基本得体但有生硬或歧义", "4": "语气得体、自然清楚，无逐字映射痕迹"}
+      }
+    ],
+    "review_protocol": {"double_rating_recommended": true, "retain_disagreement": true, "ai_role": "second_opinion_only"},
+    "limitations": ["No public 2027 official translation rubric", "Multiple defensible translations may coexist"]
+  },
+  {
+    "id": "RUBRIC-WRITING-TRAINING-001",
+    "module_id": "writing",
+    "title": "情境写作项目训练量表",
+    "official": false,
+    "source_ids": ["MOE-HS-EN-2020", "SHMEEA-REVIEW-2026-SPRING", "RESEARCH-FLOWER-HAYES-WRITING-1981", "RESEARCH-GRAHAM-PERIN-WRITING-2007"],
+    "version": "2027.0.3",
+    "official_score_conversion": null,
+    "disclaimer": "本量表是 Stumax 项目训练量表，非官方评分细则，不能换算上海高考正式分数；AI 反馈不能成为唯一评分。",
+    "dimensions": [
+      {
+        "id": "TASK_FULFILLMENT",
+        "title": "任务、读者与目的",
+        "min_score": 0,
+        "max_score": 4,
+        "descriptors": {"0": "偏题或遗漏核心任务", "2": "完成主要任务但有要求遗漏或读者意识不足", "4": "所有明确要求得到回应，目的和读者清楚"}
+      },
+      {
+        "id": "CONTENT",
+        "title": "内容充分与相关",
+        "min_score": 0,
+        "max_score": 4,
+        "descriptors": {"0": "内容极少、失实或大面积模板化", "2": "有相关内容但理由/细节不足或重复", "4": "内容具体、相关、可信，并服务交际目的"}
+      },
+      {
+        "id": "ORGANIZATION_AND_COHESION",
+        "title": "组织与连贯",
+        "min_score": 0,
+        "max_score": 4,
+        "descriptors": {"0": "信息顺序混乱，关系难以理解", "2": "基本可跟随但段落功能或衔接不稳", "4": "功能段清楚，信息推进和指代连贯"}
+      },
+      {
+        "id": "LANGUAGE_AND_REGISTER",
+        "title": "语言准确、范围与得体",
+        "min_score": 0,
+        "max_score": 4,
+        "descriptors": {"0": "语言持续妨碍任务完成", "2": "基本可理解但准确性、范围或语域有限", "4": "语言准确清楚、变化适当、语域符合读者和情境"}
+      }
+    ],
+    "review_protocol": {"double_rating_recommended": true, "retain_disagreement": true, "ai_role": "second_opinion_only"},
+    "limitations": ["No public 2027 official situational-writing rubric", "Advanced vocabulary or sentence counts are not direct score proxies"]
+  }
+]
